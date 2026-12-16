@@ -239,6 +239,7 @@ details p{margin:0 0 18px;color:var(--mute)}
 form.req{background:#fff;color:var(--navy);border-radius:var(--r);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 10px 0 var(--sky)}
 @media(max-width:600px){form.req{grid-template-columns:1fr}}
 .f{display:flex;flex-direction:column;gap:6px}
+.sms-optin[hidden]{display:none!important}
 .f.full{grid-column:1/-1}
 .f label{font-weight:700;font-size:15px}
 input,select,textarea{font:500 16px Fredoka,sans-serif;background:var(--bg);color:var(--navy);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
@@ -465,7 +466,7 @@ body.show-drafts .draft{display:block}
         <div class="f full"><label for="ad">Event address or ZIP</label><input id="ad" name="address" autocomplete="street-address" required><span class="hint" id="adhint"></span></div>
         <div class="f full"><label for="nt">Anything else? (surface, parking, theme)</label><textarea id="nt" name="notes" rows="3"></textarea></div>
         <div class="f full" style="position:absolute;left:-9999px" aria-hidden="true"><label for="cw">Company website</label><input id="cw" name="companyWebsite" tabindex="-1" autocomplete="off"></div>
-        <label class="f full" style="flex-direction:row;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--mute)"><input type="checkbox" name="smsConsent" value="yes" style="width:22px;min-height:22px;margin-top:2px;flex:none"><span>Optional: text me about my inquiry, availability, estimate, booking and event updates from Foam Papi Booking Updates. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is not a condition of purchase. See our <a href="/terms-and-conditions">Terms</a> and <a href="/privacy-policy">Privacy Policy</a>.</span></label>
+        <label class="f full sms-optin" hidden style="flex-direction:row;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--mute)"><input type="checkbox" name="smsConsent" value="yes" style="width:22px;min-height:22px;margin-top:2px;flex:none"><span>Optional: text me about my inquiry, availability, estimate, booking and event updates from Foam Papi Booking Updates. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is not a condition of purchase. See our <a href="/terms-and-conditions">Terms</a> and <a href="/privacy-policy">Privacy Policy</a>.</span></label>
         <p class="err full f" id="formerr" role="alert"></p>
         <div class="f full"><button class="btn-pink" style="justify-content:center">Send my party request</button>
         <span class="hint">By sending, you agree to be contacted about your event. <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-and-conditions">Terms</a></span></div>
@@ -486,7 +487,7 @@ body.show-drafts .draft{display:block}
       <div><a class="logo" href="#top"><img src="img/mascot.webp" alt="" width="46" height="46"><span><b>Foam Papi</b><small>SOUTH FLORIDA</small></span></a><p>Mobile foam parties for birthdays, schools, churches, camps, corporate and community events.</p></div>
       <div><h3>Contact</h3><a href="tel:+19546585766" data-ev="click_to_call">Call 954-658-5766</a><a href="sms:+19546585766" data-ev="click_to_text">Text 954-658-5766</a><a href="mailto:info@foampapisouthflorida.com">info@foampapisouthflorida.com</a><a href="https://www.instagram.com/foam_papi" data-ev="social_click">Instagram @foam_papi</a></div>
       <div><h3>Popular areas</h3><a href="#area">Foam parties in Davie</a><a href="#area">Foam parties in Weston</a><a href="#area">Foam parties in Pembroke Pines</a><a href="#area">Foam parties in Fort Lauderdale</a><a href="#area">Foam parties in Miami Lakes</a></div>
-      <div><h3>Info</h3><a href="#packages">Packages and pricing</a><a href="#faq">FAQ</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms and Conditions</a><a href="/team-sms-opt-in">Team SMS alerts</a></div>
+      <div><h3>Info</h3><a href="#packages">Packages and pricing</a><a href="#faq">FAQ</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms and Conditions</a></div>
     </div>
     <p class="copy">© <span id="yr"></span> Foam Papi South Florida. Serving Broward, Miami-Dade and Palm Beach counties.</p>
   </div>
