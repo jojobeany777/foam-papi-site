@@ -36,7 +36,7 @@ if(!/X{6}/.test(window.GA_ID)){var s=document.createElement('script');s.async=1;
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"EntertainmentBusiness","@id":"https://www.foampapisouthflorida.com/#business","name":"Foam Papi South Florida","url":"https://www.foampapisouthflorida.com/","telephone":"+1-954-658-5766","image":"https://www.foampapisouthflorida.com/img/og-image.jpg","logo":"https://www.foampapisouthflorida.com/img/icon-180.png","priceRange":"$299-$499+","description":"Mobile foam party rentals for birthdays, schools, churches, corporate and community events in South Florida.","address":{"@type":"PostalAddress","addressLocality":"Davie","addressRegion":"FL","addressCountry":"US"},"areaServed":[{"@type":"AdministrativeArea","name":"Broward County, FL"},{"@type":"AdministrativeArea","name":"Miami-Dade County, FL"},{"@type":"AdministrativeArea","name":"Palm Beach County, FL"}],"sameAs":["https://www.instagram.com/foam_papi"],
+{"@type":"EntertainmentBusiness","@id":"https://www.foampapisouthflorida.com/#business","name":"Foam Papi South Florida","url":"https://www.foampapisouthflorida.com/","telephone":"+1-954-658-5766","image":"https://www.foampapisouthflorida.com/img/og-image.jpg","logo":"https://www.foampapisouthflorida.com/img/icon-180.png","priceRange":"$299-$499+","description":"Mobile foam party rentals for birthdays, schools, churches, corporate and community events in South Florida.","address":{"@type":"PostalAddress","streetAddress":"10380 W State Rd 84 #3","addressLocality":"Davie","addressRegion":"FL","postalCode":"33324","addressCountry":"US"},"hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJfVtJ5xAJ2YgRv7EnU4QTHK8","areaServed":[{"@type":"AdministrativeArea","name":"Broward County, FL"},{"@type":"AdministrativeArea","name":"Miami-Dade County, FL"},{"@type":"AdministrativeArea","name":"Palm Beach County, FL"}],"sameAs":["https://www.instagram.com/foam_papi"],
 "hasOfferCatalog":{"@type":"OfferCatalog","name":"Foam party packages","itemListElement":[
 {"@type":"Offer","name":"Foam Fun (1 hour)","price":"299","priceCurrency":"USD"},
 {"@type":"Offer","name":"Foam Fun Plus (2 hours)","price":"399","priceCurrency":"USD"},
@@ -222,6 +222,8 @@ input[type=range]{width:100%;accent-color:var(--pink);height:44px}
 .dots button{width:12px;height:12px;min-height:12px;padding:0;border-radius:999px;background:rgba(255,255,255,.45);transition:width .25s}
 .dots button[aria-current=true]{width:34px;background:#fff}
 
+.revcta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+a.chip{text-decoration:none;color:inherit}
 .revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
 .rev{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:24px;margin:0}
 .rev .stars{color:#f5b400;font-size:20px;letter-spacing:2px}
@@ -382,7 +384,7 @@ body.show-drafts .draft{display:block}
         <a class="btn btn-pink" href="#packages">Build my party</a>
         <a class="btn btn-ghost" href="#book">Check my date</a>
       </div>
-      <div class="chips"><span class="chip"><b>★ 5.0</b> on Google</span><span class="chip">Packages from $299</span><span class="chip">Crew included</span><span class="chip">Kids and grown-ups</span></div>
+      <div class="chips"><a class="chip" href="https://www.google.com/maps/place/?q=place_id:ChIJfVtJ5xAJ2YgRv7EnU4QTHK8" target="_blank" rel="noopener" data-ev="google_reviews_click"><b>★ 5.0</b> on Google</a><span class="chip">Packages from $299</span><span class="chip">Crew included</span><span class="chip">Kids and grown-ups</span></div>
       <button class="btn blast" id="blast">Tap to blast foam</button>
     </div>
     <div class="hcar" aria-roledescription="carousel" aria-label="Foam Papi party photos">
@@ -434,6 +436,7 @@ body.show-drafts .draft{display:block}
       <figure class="rev"><div class="stars">★★★★★</div><blockquote>Loved it! My nephew had a great time! Very professional, very awesome, and very worth it!!</blockquote><cite>Joseph Longo</cite></figure>
       <figure class="rev"><div class="stars">★★★★★</div><blockquote>Definitely helped make our party extra special and memorable. I highly recommend them for any party or event, you won't be disappointed!</blockquote><cite>Lemsi Lopez</cite></figure>
     </div>
+    <div class="revcta"><a class="btn btn-pink" href="https://www.google.com/maps/place/?q=place_id:ChIJfVtJ5xAJ2YgRv7EnU4QTHK8" target="_blank" rel="noopener" data-ev="google_reviews_click">Read all our Google reviews</a><a class="btn btn-ghost" href="https://search.google.com/local/writereview?placeid=ChIJfVtJ5xAJ2YgRv7EnU4QTHK8" target="_blank" rel="noopener" data-ev="google_review_write">Had a Foam Papi party? Leave a review</a></div>
   </div>
 </section>
 
@@ -569,7 +572,7 @@ body.show-drafts .draft{display:block}
   <div class="wrap">
     <div class="fgrid">
       <div><a class="logo" href="#top"><img src="img/mascot.webp" alt="" width="46" height="46"><span><b>Foam Papi</b><small>SOUTH FLORIDA</small></span></a><p>Mobile foam parties for birthdays, schools, churches, camps, corporate and community events.</p></div>
-      <div><h3>Contact</h3><a href="tel:+19546585766" data-ev="click_to_call">Call 954-658-5766</a><a href="sms:+19546585766" data-ev="click_to_text">Text 954-658-5766</a><a href="mailto:info@foampapisouthflorida.com">info@foampapisouthflorida.com</a><a href="https://www.instagram.com/foam_papi" data-ev="social_click">Instagram @foam_papi</a></div>
+      <div><h3>Contact</h3><a href="tel:+19546585766" data-ev="click_to_call">Call 954-658-5766</a><a href="sms:+19546585766" data-ev="click_to_text">Text 954-658-5766</a><a href="mailto:info@foampapisouthflorida.com">info@foampapisouthflorida.com</a><a href="https://www.google.com/maps/place/?q=place_id:ChIJfVtJ5xAJ2YgRv7EnU4QTHK8" target="_blank" rel="noopener" data-ev="google_maps_click">Find us on Google Maps</a><a href="https://www.instagram.com/foam_papi" data-ev="social_click">Instagram @foam_papi</a></div>
       <div><h3>Popular areas</h3><a href="#area">Foam parties in Davie</a><a href="#area">Foam parties in Weston</a><a href="#area">Foam parties in Pembroke Pines</a><a href="#area">Foam parties in Fort Lauderdale</a><a href="#area">Foam parties in Miami Lakes</a></div>
       <div><h3>Info</h3><a href="#packages">Packages and pricing</a><a href="#faq">FAQ</a><a href="/blog">Foam party blog</a><a href="/equipment">Foam equipment (FoamDaddy)</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms and Conditions</a></div>
     </div>
