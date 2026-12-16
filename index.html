@@ -118,8 +118,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .hdots button[aria-current="true"]{background:var(--pink)}
 .frogcol{display:flex;flex-direction:column;align-items:center;gap:20px;align-self:center;margin-left:-30px}
 .frogcol .frogstage{margin:0 auto}
-.pwrby{font:700 13px/1 Fredoka,sans-serif;color:var(--navy);text-decoration:none;background:rgba(255,255,255,.85);border-radius:999px;padding:7px 12px;margin-top:-8px}
-.pwrby b{color:var(--pink)}
+.pwrby{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 Fredoka,sans-serif;color:var(--navy);text-decoration:none;background:rgba(255,255,255,.9);border-radius:999px;padding:5px 14px 5px 14px;margin-top:-8px;box-shadow:0 4px 14px rgba(10,40,80,.12)}
+.pwrby img{height:38px;width:auto;display:block}
 .fxswitch{position:relative;z-index:6;display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:5px 6px 5px 12px;font:700 13px/1 Fredoka,sans-serif;color:var(--navy);cursor:pointer;box-shadow:0 3px 0 var(--navy);min-height:36px;gap:8px}
 .fxswitch .trk{position:relative;width:42px;height:23px;border-radius:999px;background:#c7d2e6;transition:background .2s}
 .fxswitch .knob{position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .2s}
@@ -361,7 +361,7 @@ body.show-drafts .draft{display:block}
       <div class="foampile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
       <button class="fxswitch" id="fxtoggle" role="switch" aria-checked="true" aria-label="Foam animation">Foam animation <span class="trk"><span class="knob"></span></span><span class="st">ON</span></button>
-      <a class="pwrby" href="https://foamdaddy.com" target="_blank" rel="noopener" data-ev="foamdaddy_click">Powered by <b>FoamDaddy</b></a>
+      <a class="pwrby" href="https://foamdaddy.com" target="_blank" rel="noopener" data-ev="foamdaddy_click"><span>Powered by</span><img src="img/foamdaddy-logo-300.webp" alt="FoamDaddy" width="62" height="49"></a>
     </div>
     <div class="herotext">
       <h1>Foam party rentals across <em>South Florida</em></h1>
