@@ -310,6 +310,12 @@ footer .logo{color:#fff}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px}
 footer h3{color:#fff;font-size:16px}
 footer a{color:#bcd3ff;display:block;padding:3px 0}
+.family{margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.15)}
+.family p{max-width:70ch;margin:6px 0 14px}.family a.inl{display:inline;color:#fff;font-weight:700}
+.famgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.famgrid a{text-decoration:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;transition:background .2s}
+.famgrid a:hover{background:rgba(255,255,255,.14)}.famgrid b{display:block;color:#fff;font-size:16px}.famgrid span{font-size:14px}
+.famgrid a[aria-current]{border-color:var(--pink)}
 .copy{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;font-size:13px}
 
 .draft{display:none;background:#ffd84d;color:#2a1459;font:700 12px/1.3 Fredoka;border-radius:8px;padding:3px 8px;margin:6px 0;width:fit-content}
@@ -547,6 +553,15 @@ body.show-drafts .draft{display:block}
       <div><h3>Contact</h3><a href="tel:+19546585766" data-ev="click_to_call">Call 954-658-5766</a><a href="sms:+19546585766" data-ev="click_to_text">Text 954-658-5766</a><a href="mailto:info@foampapisouthflorida.com">info@foampapisouthflorida.com</a><a href="https://www.instagram.com/foam_papi" data-ev="social_click">Instagram @foam_papi</a></div>
       <div><h3>Popular areas</h3><a href="#area">Foam parties in Davie</a><a href="#area">Foam parties in Weston</a><a href="#area">Foam parties in Pembroke Pines</a><a href="#area">Foam parties in Fort Lauderdale</a><a href="#area">Foam parties in Miami Lakes</a></div>
       <div><h3>Info</h3><a href="#packages">Packages and pricing</a><a href="#faq">FAQ</a><a href="/blog">Foam party blog</a><a href="/equipment">Foam equipment (FoamDaddy)</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms and Conditions</a></div>
+    </div>
+    <div class="family" aria-labelledby="famh">
+      <h3 id="famh">Our family of party brands</h3>
+      <p>Foam Papi is part of a South Florida family of party rental companies. Add a dunk tank or a bounce house to your foam party and book it all with one call: <a class="inl" href="tel:+19546585766" data-ev="click_to_call">954-658-5766</a>.</p>
+      <div class="famgrid">
+        <a href="https://www.bouncyaround.com/" target="_blank" rel="noopener" data-ev="sister_click" data-brand="bouncy_around"><b>Bouncy Around</b><span>Bounce house, water slide and obstacle course rentals in Broward and Miami-Dade</span></a>
+        <a href="https://southfloridadunktanks.com/" target="_blank" rel="noopener" data-ev="sister_click" data-brand="sf_dunk_tanks"><b>South Florida Dunk Tanks</b><span>Dunk tank rentals for birthdays, school events and fundraisers</span></a>
+        <a href="/" aria-current="page"><b>Foam Papi South Florida</b><span>Mobile foam parties in Broward, Miami-Dade and Palm Beach</span></a>
+      </div>
     </div>
     <p class="copy">© <span id="yr"></span> Foam Papi South Florida. Serving Broward, Miami-Dade and Palm Beach counties.</p>
   </div>
