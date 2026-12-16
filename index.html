@@ -118,13 +118,13 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .hdots button[aria-current="true"]{background:var(--pink)}
 .frogcol{display:flex;flex-direction:column;align-items:center;gap:20px;align-self:center;margin-left:-30px}
 .frogcol .frogstage{margin:0 auto}
-.fxswitch{position:relative;z-index:6;display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:7px 8px 7px 16px;font:700 15px/1 Fredoka,sans-serif;color:var(--navy);cursor:pointer;box-shadow:0 4px 0 var(--navy);min-height:44px}
-.fxswitch .trk{position:relative;width:52px;height:28px;border-radius:999px;background:#c7d2e6;transition:background .2s}
-.fxswitch .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .2s}
-.fxswitch .st{font:400 12px/1 Bungee;min-width:30px}
+.fxswitch{position:relative;z-index:6;display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:5px 6px 5px 12px;font:700 13px/1 Fredoka,sans-serif;color:var(--navy);cursor:pointer;box-shadow:0 3px 0 var(--navy);min-height:36px;gap:8px}
+.fxswitch .trk{position:relative;width:42px;height:23px;border-radius:999px;background:#c7d2e6;transition:background .2s}
+.fxswitch .knob{position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .2s}
+.fxswitch .st{font:400 10px/1 Bungee;min-width:26px}
 .fxswitch[aria-checked="true"] .trk{background:var(--pink)}
-.fxswitch[aria-checked="true"] .knob{left:27px}
-@media(max-width:1100px){.frogcol{margin-left:0}}@media(max-width:860px){.fxswitch{font-size:13px;padding:5px 6px 5px 12px}}
+.fxswitch[aria-checked="true"] .knob{left:21px}
+@media(max-width:1100px){.frogcol{margin-left:0}}@media(max-width:860px){.fxswitch{font-size:12px}}
 html.noanim #cannon,html.noanim #trail{display:none}
 html.noanim .frogstage .frog,html.noanim .logo img{animation:none}
 @media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.frogstage{margin:0 auto}.hcar{margin-right:auto}.hcar{grid-column:1/-1;max-width:900px;width:100%;margin:10px auto 0;transform:none;aspect-ratio:16/9}}
