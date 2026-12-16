@@ -360,7 +360,7 @@ body.show-drafts .draft{display:block}
       <img class="frog" src="img/frog-cannon-r.webp" alt="Foam Papi, the frog mascot in pink sunglasses, firing foam from his foam cannon under a Foam Papi tent" width="673" height="394" fetchpriority="high">
       <div class="foampile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-      <button class="fxswitch" id="fxtoggle" role="switch" aria-checked="true" aria-label="Foam animation">Foam animation <span class="trk"><span class="knob"></span></span><span class="st">ON</span></button>
+      <button class="fxswitch" id="fxtoggle" role="switch" aria-checked="true" aria-label="Foam on or off">Foam On/Off <span class="trk"><span class="knob"></span></span></button>
       <a class="pwrby" href="https://foamdaddy.com" target="_blank" rel="noopener" data-ev="foamdaddy_click"><span>Powered by</span><img src="img/foamdaddy-logo-300.webp" alt="FoamDaddy" width="62" height="49"></a>
     </div>
     <div class="herotext">
@@ -843,7 +843,7 @@ const gr=x.createRadialGradient(p.x-p.r*.3,p.y-p.r*.35,p.r*.1,p.x,p.y,p.r);gr.ad
 x.fillStyle=gr;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}
 tick()})();
 /* foam effects on/off */
-(function(){const b=document.getElementById('fxtoggle');if(!b)return;const root=document.documentElement,st=b.querySelector('.st');
+(function(){const b=document.getElementById('fxtoggle');if(!b)return;const root=document.documentElement,st=b.querySelector(".st")||{};
 function set(on,save){root.classList.toggle('noanim',!on);b.setAttribute('aria-checked',on);st.textContent=on?'ON':'OFF';if(save){try{localStorage.setItem('fp_fx',on?'on':'off')}catch(e){}if(window.track)track('foam_effects_toggle',{state:on?'on':'off'})}}
 let on=true;try{on=localStorage.getItem('fp_fx')!=='off'}catch(e){}set(on);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)b.hidden=true;
