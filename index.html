@@ -895,7 +895,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)b.hidden=true;
 b.onclick=()=>set(root.classList.contains('noanim'),1)})();
 
 /* hero photo carousel */
-(function(){const H=[['img/real-foam-pit-kids.webp','Kids playing in a Foam Papi foam pit with the Foam Papi tent behind them',1],['img/real-cannon-playground.webp','Foam Papi cannon blasting foam across a school playground',1],['img/real-kid-in-foam.webp','A smiling boy buried up to his shoulders in foam'],['img/real-kids-foam-playground.webp','Kids running through foam at an outdoor Foam Papi party',1],['img/real-foam-waterslide.webp','Foam party next to a water slide with the Foam Papi tent'],['img/banner-frog.webp','Foam Papi party experience banner',1]];
+(function(){const H=[['img/real-foam-pit-kids.webp','Kids playing in a Foam Papi foam pit with the Foam Papi tent behind them',1],['img/real-cannon-playground.webp','Foam Papi cannon blasting foam across a school playground',1],['img/real-kid-in-foam.webp','A smiling boy buried up to his shoulders in foam'],['img/real-kids-foam-playground.webp','Kids running through foam at an outdoor Foam Papi party',1],['img/real-foam-waterslide.webp','Foam party next to a water slide with the Foam Papi tent']];
 const box=document.getElementById('hslides');if(!box)return;
 box.innerHTML=H.map(([src,alt,w],i)=>`<figure class="${w?'wide':''}${i?'':' on'}">${w?'':`<img class="bgb" src="${src}" alt="">`}<img class="fg" src="${src}" alt="${alt}" ${i?'loading="lazy"':''}></figure>`).join('');
 const dots=document.getElementById('hdots');dots.innerHTML=H.map((h,i)=>`<button data-i="${i}" aria-label="Show photo ${i+1}" aria-current="${!i}"></button>`).join('');
