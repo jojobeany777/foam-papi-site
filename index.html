@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="artifact-thumbnail" href="img/og-image.jpg">
-<link rel="preload" as="image" href="img/frog-cannon.webp">
+<link rel="preload" as="image" href="img/frog-cannon-r.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 
@@ -96,13 +96,14 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
 .hero .art{border-radius:28px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 0 var(--sky),0 24px 50px rgba(29,79,184,.25);transform:rotate(1.5deg);animation:float 6s ease-in-out infinite}
 .hero .art img{width:100%;height:auto}
-.frogstage{position:relative;align-self:center;padding-bottom:30px}
-.frogstage .frog{position:relative;z-index:2;width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(11,31,92,.28));animation:frogbob 3.2s ease-in-out infinite;transform-origin:70% 90%}
-#cannon{position:absolute;z-index:3;pointer-events:none;left:-60%;top:-25%;width:160%;height:150%}
-.foampile{position:absolute;z-index:4;left:18%;right:4%;bottom:0;height:70px}
+.frogstage{position:relative;align-self:center;aspect-ratio:400/380;max-width:340px;width:100%;margin:0 auto}
+.frogstage .tent{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 12px 18px rgba(11,31,92,.25))}
+.frogstage .frog{position:absolute;z-index:2;left:6%;width:86%;bottom:9%;height:auto;filter:drop-shadow(0 10px 16px rgba(11,31,92,.28));animation:frogbob 3.2s ease-in-out infinite;transform-origin:30% 90%}
+#cannon{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
+.foampile{position:absolute;z-index:4;left:-4%;right:-4%;bottom:-2%;height:22%}
 .foampile i{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 45%,#eef9ff 62%,#cfeaff 100%);box-shadow:0 6px 14px rgba(11,31,92,.12)}
-.foampile i:nth-child(1){left:0;width:90px;height:70px}.foampile i:nth-child(2){left:13%;width:120px;height:96px}.foampile i:nth-child(3){left:33%;width:100px;height:80px}.foampile i:nth-child(4){left:50%;width:130px;height:104px}.foampile i:nth-child(5){left:70%;width:96px;height:78px}.foampile i:nth-child(6){left:84%;width:80px;height:62px}
-.hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,.95fr);gap:26px}
+.foampile i:nth-child(1){left:0;width:22%;height:70%}.foampile i:nth-child(2){left:13%;width:28%;height:100%}.foampile i:nth-child(3){left:33%;width:24%;height:82%}.foampile i:nth-child(4){left:50%;width:30%;height:100%}.foampile i:nth-child(5){left:70%;width:22%;height:78%}.foampile i:nth-child(6){left:84%;width:18%;height:62%}
+.hero .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,.95fr);gap:30px}
 .hero .herotext h1{font-size:clamp(30px,3.6vw,50px)}
 .hcar{position:relative;border-radius:26px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 0 var(--sky),0 24px 50px rgba(29,79,184,.25);aspect-ratio:4/3;background:#0b1250;transform:rotate(1.2deg)}
 .hslides figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
@@ -114,11 +115,14 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .hdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;z-index:2}
 .hdots button{width:11px;height:11px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff}
 .hdots button[aria-current="true"]{background:var(--pink)}
-.frogstage{margin-left:-50px;width:calc(100% + 50px)}
-@media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.frogstage{margin-left:0;width:100%}.hcar{grid-column:1/-1;max-width:720px;width:100%;margin:10px auto 0;transform:none;aspect-ratio:16/9}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.frogstage{order:0;margin:0 auto;width:100%}}
+.fxtoggle{margin:14px 0 0 10px;position:relative;z-index:5;background:#fff;border:2px solid var(--line);color:var(--navy);font-size:14px;min-height:40px;padding:10px 16px}
+.fxtoggle[aria-pressed="false"]{color:var(--mute)}
+html.noanim #cannon,html.noanim #bubbles,html.noanim #trail{display:none}
+html.noanim .frogstage .frog,html.noanim .logo img{animation:none}
+@media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.hcar{grid-column:1/-1;max-width:720px;width:100%;margin:10px auto 0;transform:none;aspect-ratio:16/9}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.frogstage{max-width:260px}}
 @keyframes frogbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.5deg)}}
-@media(max-width:860px){.frogstage{max-width:420px}}
+
 .hero h1{font-size:clamp(34px,5vw,58px);color:var(--navy);max-width:15ch}
 .hero h1 em{font-style:normal;color:var(--pink)}
 .hero p{font-size:19px;max-width:52ch;color:var(--mute)}
@@ -332,10 +336,18 @@ body.show-drafts .draft{display:block}
 <section class="hero" id="top">
   <video id="herovid" autoplay muted loop playsinline preload="auto" poster="img/hero-drone-poster.webp" aria-hidden="true"><source src="img/hero-drone.mp4" type="video/mp4"></video>
   <canvas id="bubbles" aria-hidden="true"></canvas>
+  <canvas id="cannon" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="frogstage">
-      <canvas id="cannon" aria-hidden="true"></canvas>
-      <img class="frog" src="img/frog-cannon.webp" alt="Foam Papi, the frog mascot in pink sunglasses, firing foam from his foam cannon" width="673" height="394" fetchpriority="high">
+      <svg class="tent" viewBox="0 0 400 380" aria-hidden="true">
+        <defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5fdcff"/><stop offset="1" stop-color="#1d9fe0"/></linearGradient></defs>
+        <rect x="34" y="118" width="9" height="250" rx="4" fill="#c9d6e8"/><rect x="357" y="118" width="9" height="250" rx="4" fill="#c9d6e8"/>
+        <path d="M14 104 L200 14 L386 104 Z" fill="url(#tg)" stroke="#0b1f5c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M200 14 L120 104 M200 14 L280 104" stroke="#ff2d95" stroke-width="5" opacity=".9"/>
+        <path d="M14 104 H386 V136 Q362 156 339 136 Q316 156 293 136 Q270 156 246 136 Q223 156 200 136 Q177 156 154 136 Q130 156 107 136 Q84 156 61 136 Q38 156 14 136 Z" fill="#ff2d95" stroke="#0b1f5c" stroke-width="5" stroke-linejoin="round"/>
+        <text x="200" y="131" text-anchor="middle" font-family="Bungee, sans-serif" font-size="25" fill="#fff" stroke="#0b1f5c" stroke-width="1.2">FOAM PAPI</text>
+      </svg>
+      <img class="frog" src="img/frog-cannon-r.webp" alt="Foam Papi, the frog mascot in pink sunglasses, firing foam from his foam cannon under a Foam Papi tent" width="673" height="394" fetchpriority="high">
       <div class="foampile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="herotext">
@@ -346,7 +358,7 @@ body.show-drafts .draft{display:block}
         <a class="btn btn-ghost" href="#book">Check my date</a>
       </div>
       <div class="chips"><span class="chip"><b>★ 5.0</b> on Google</span><span class="chip">Packages from $299</span><span class="chip">Crew included</span><span class="chip">Kids and grown-ups</span></div>
-      <button class="btn blast" id="blast" aria-pressed="false">Tap to blast foam</button>
+      <button class="btn blast" id="blast" aria-pressed="false">Tap to blast foam</button><button class="btn fxtoggle" id="fxtoggle" aria-pressed="true">✨ Foam effects: On</button>
     </div>
     <div class="hcar" aria-roledescription="carousel" aria-label="Foam Papi party photos">
       <div class="hslides" id="hslides"></div>
@@ -789,7 +801,7 @@ $('#blast').onclick=()=>{blast=!blast;$('#blast').setAttribute('aria-pressed',bl
    for(const c of f.c)puff(f.x+c[0],f.y+c[1],c[2]*grow,a*.95)}
   tx.shadowColor='transparent';
   T=T.filter(f=>f.a>0);if(T.length)requestAnimationFrame(tick);else run=false}
- if(!reduce&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{
+ if(!reduce&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{if(document.documentElement.classList.contains('noanim'))return;
   const d=Math.hypot(e.clientX-lx,e.clientY-ly);if(d<12)return;lx=e.clientX;ly=e.clientY;
   if(T.length>90)T.shift();
   const s=dpr*(5+Math.random()*6),c=[];const n=4+Math.floor(Math.random()*4);
@@ -799,10 +811,10 @@ $('#blast').onclick=()=>{blast=!blast;$('#blast').setAttribute('aria-pressed',bl
 }
 
 /* ---------- little bursts anywhere ---------- */
-function burst(el){if(reduce)return;const r=el.getBoundingClientRect();for(let i=0;i<10;i++){const s=document.createElement('span');const sz=6+Math.random()*12;
+function burst(el){if(reduce||document.documentElement.classList.contains('noanim'))return;const r=el.getBoundingClientRect();for(let i=0;i<10;i++){const s=document.createElement('span');const sz=6+Math.random()*12;
   s.style.cssText=`position:fixed;z-index:80;pointer-events:none;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:${sz}px;height:${sz}px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,${Math.random()<.5?'#ff7cc4':'#19e3ff'});transition:transform .7s ease-out,opacity .7s`;
   document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*160}px,${-40-Math.random()*120}px)`;s.style.opacity=0});setTimeout(()=>s.remove(),750)}}
-function foamParty(){if(reduce)return;for(let i=0;i<40;i++)setTimeout(()=>burst({getBoundingClientRect:()=>({left:Math.random()*innerWidth,top:innerHeight*.6+Math.random()*innerHeight*.3,width:0,height:0})}),i*40)}
+function foamParty(){if(reduce||document.documentElement.classList.contains('noanim'))return;for(let i=0;i<40;i++)setTimeout(()=>burst({getBoundingClientRect:()=>({left:Math.random()*innerWidth,top:innerHeight*.6+Math.random()*innerHeight*.3,width:0,height:0})}),i*40)}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 
 /* ---------- reveal on scroll ---------- */
@@ -816,19 +828,29 @@ $('#yr').textContent=today.getFullYear();
 update();
 }
 
-/* Foam cannon: puffs fly out of the frog's cannon */
+/* Foam cannon: puffs fly out of the frog's cannon toward the words and carousel */
 (function(){const c=document.getElementById('cannon');if(!c)return;const x=c.getContext('2d');const img=document.querySelector('.frogstage .frog');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){c.remove();return}
-let P=[],W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),vis=true;
+let P=[],W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),vis=true,n=0;
 function size(){const r=c.getBoundingClientRect();W=c.width=r.width*dpr;H=c.height=r.height*dpr}
-function mouth(){const cr=c.getBoundingClientRect(),ir=img.getBoundingClientRect();return[(ir.left-cr.left+ir.width*.1)*dpr,(ir.top-cr.top+ir.height*.5)*dpr,ir.width*dpr]}
+function mouth(){const cr=c.getBoundingClientRect(),ir=img.getBoundingClientRect();return[(ir.left-cr.left+ir.width*.9)*dpr,(ir.top-cr.top+ir.height*.5)*dpr,ir.width*dpr]}
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);addEventListener('resize',size);size();
-function tick(){requestAnimationFrame(tick);if(!vis)return;const[mx,my,iw]=mouth();const k=iw/600;
-for(let i=0;i<3;i++)P.push({x:mx+Math.random()*10*k,y:my+(Math.random()-.5)*30*k,vx:-(5+Math.random()*6)*k,vy:(-2.2-Math.random()*2.5)*k,r:(9+Math.random()*12)*k,g:(1+Math.random()*.6)*k,t:0,L:70+Math.random()*50});
-x.clearRect(0,0,W,H);P=P.filter(p=>p.t<p.L);for(const p of P){p.t++;p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy+=.06*k;p.r+=.32*p.g;const a=Math.min(1,p.t/6)*(1-p.t/p.L);
+function tick(){requestAnimationFrame(tick);if(!vis||document.documentElement.classList.contains('noanim')){if(P.length){P=[];x.clearRect(0,0,W,H)}return}
+const[mx,my,iw]=mouth();const k=Math.max(.6,iw/500);n++;
+const burst=(n%90)<18; // pulses of heavier spray
+for(let i=0;i<(burst?4:2);i++){const ang=(-75+Math.random()*95)*Math.PI/180,sp=(6+Math.random()*12)*k;
+P.push({x:mx,y:my+(Math.random()-.5)*14*k,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,r:(6+Math.random()*10)*k,g:(.8+Math.random()*.7)*k,t:0,L:90+Math.random()*110,w:Math.random()*6.28,ws:.04+Math.random()*.08,wa:(Math.random()*.5)*k})}
+x.clearRect(0,0,W,H);P=P.filter(p=>p.t<p.L&&p.x<W+80);for(const p of P){p.t++;p.w+=p.ws;p.x+=p.vx+Math.cos(p.w)*p.wa*3;p.y+=p.vy+Math.sin(p.w)*p.wa*3;p.vx*=.985;p.vy=p.vy*.985+.035*k;p.r+=.18*p.g;
+const a=Math.min(1,p.t/6)*(1-p.t/p.L)*.92;
 const gr=x.createRadialGradient(p.x-p.r*.3,p.y-p.r*.35,p.r*.1,p.x,p.y,p.r);gr.addColorStop(0,'rgba(255,255,255,'+a+')');gr.addColorStop(.7,'rgba(240,250,255,'+a*.95+')');gr.addColorStop(1,'rgba(190,225,255,'+a*.5+')');
 x.fillStyle=gr;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}
 tick()})();
+/* foam effects on/off */
+(function(){const b=document.getElementById('fxtoggle');if(!b)return;const root=document.documentElement;
+function set(on,save){root.classList.toggle('noanim',!on);b.setAttribute('aria-pressed',on);b.textContent=on?'✨ Foam effects: On':'Foam effects: Off';if(save){try{localStorage.setItem('fp_fx',on?'on':'off')}catch(e){}if(window.track)track('foam_effects_toggle',{state:on?'on':'off'})}}
+let on=true;try{on=localStorage.getItem('fp_fx')!=='off'}catch(e){}set(on);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)b.hidden=true;
+b.onclick=()=>set(root.classList.contains('noanim'),1)})();
 
 /* hero photo carousel */
 (function(){const H=[['img/hero-crowd.webp','Foam Papi foam cannon over a crowd of families',1],['img/party-backyard.webp','Backyard foam takeover with the Foam Papi crew',1],['img/ig4.webp','Kids playing in deep foam next to inflatables'],['img/ig5.webp','Children having fun at an outdoor foam party'],['img/banner-frog.webp','Foam Papi party experience banner',1]];
