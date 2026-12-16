@@ -96,16 +96,17 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
 .hero .art{border-radius:28px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 0 var(--sky),0 24px 50px rgba(29,79,184,.25);transform:rotate(1.5deg);animation:float 6s ease-in-out infinite}
 .hero .art img{width:100%;height:auto}
-.frogstage{position:relative;align-self:center;aspect-ratio:400/380;max-width:340px;width:100%;margin:0 auto}
+.frogstage{position:relative;align-self:center;aspect-ratio:400/380;max-width:290px;width:100%;margin:0 auto 0 -30px}
 .frogstage .tent{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 12px 18px rgba(11,31,92,.25))}
 .frogstage .frog{position:absolute;z-index:2;left:6%;width:86%;bottom:9%;height:auto;filter:drop-shadow(0 10px 16px rgba(11,31,92,.28));animation:frogbob 3.2s ease-in-out infinite;transform-origin:30% 90%}
 #cannon{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
 .foampile{position:absolute;z-index:4;left:-4%;right:-4%;bottom:-2%;height:22%}
 .foampile i{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 45%,#eef9ff 62%,#cfeaff 100%);box-shadow:0 6px 14px rgba(11,31,92,.12)}
 .foampile i:nth-child(1){left:0;width:22%;height:70%}.foampile i:nth-child(2){left:13%;width:28%;height:100%}.foampile i:nth-child(3){left:33%;width:24%;height:82%}.foampile i:nth-child(4){left:50%;width:30%;height:100%}.foampile i:nth-child(5){left:70%;width:22%;height:78%}.foampile i:nth-child(6){left:84%;width:18%;height:62%}
-.hero .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,.95fr);gap:30px}
+.hero .wrap{grid-template-columns:minmax(0,.62fr) minmax(0,.95fr) minmax(0,1.25fr);gap:34px;max-width:1440px}
+.hero .herotext{padding-left:26px}
 .hero .herotext h1{font-size:clamp(30px,3.6vw,50px)}
-.hcar{position:relative;border-radius:26px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 0 var(--sky),0 24px 50px rgba(29,79,184,.25);aspect-ratio:4/3;background:#0b1250;transform:rotate(1.2deg)}
+.hcar{position:relative;border-radius:26px;overflow:hidden;border:5px solid #fff;box-shadow:0 12px 0 var(--sky),0 28px 60px rgba(29,79,184,.3);aspect-ratio:4/3;background:#0b1250;transform:rotate(1deg);width:108%;margin-right:-8%}
 .hslides figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
 .hslides figure.on{opacity:1}
 .hslides .bgb{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.7)}
@@ -115,12 +116,17 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .hdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;z-index:2}
 .hdots button{width:11px;height:11px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff}
 .hdots button[aria-current="true"]{background:var(--pink)}
-.fxtoggle{margin:14px 0 0 10px;position:relative;z-index:5;background:#fff;border:2px solid var(--line);color:var(--navy);font-size:14px;min-height:40px;padding:10px 16px}
-.fxtoggle[aria-pressed="false"]{color:var(--mute)}
+.fxswitch{position:absolute;top:18px;right:24px;z-index:6;display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:7px 8px 7px 16px;font:700 15px/1 Fredoka,sans-serif;color:var(--navy);cursor:pointer;box-shadow:0 4px 0 var(--navy);min-height:44px}
+.fxswitch .trk{position:relative;width:52px;height:28px;border-radius:999px;background:#c7d2e6;transition:background .2s}
+.fxswitch .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .2s}
+.fxswitch .st{font:400 12px/1 Bungee;min-width:30px}
+.fxswitch[aria-checked="true"] .trk{background:var(--pink)}
+.fxswitch[aria-checked="true"] .knob{left:27px}
+@media(max-width:860px){.fxswitch{top:12px;right:12px;font-size:13px;padding:5px 6px 5px 12px}}
 html.noanim #cannon,html.noanim #bubbles,html.noanim #trail{display:none}
 html.noanim .frogstage .frog,html.noanim .logo img{animation:none}
-@media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.hcar{grid-column:1/-1;max-width:720px;width:100%;margin:10px auto 0;transform:none;aspect-ratio:16/9}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.frogstage{max-width:260px}}
+@media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.frogstage{margin:0 auto}.hcar{margin-right:auto}.hcar{grid-column:1/-1;max-width:900px;width:100%;margin:10px auto 0;transform:none;aspect-ratio:16/9}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.frogstage{max-width:250px}.hero .herotext{padding-left:0}.hero{padding-top:70px}.hcar{margin-right:0}}
 @keyframes frogbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.5deg)}}
 
 .hero h1{font-size:clamp(34px,5vw,58px);color:var(--navy);max-width:15ch}
@@ -337,6 +343,7 @@ body.show-drafts .draft{display:block}
   <video id="herovid" autoplay muted loop playsinline preload="auto" poster="img/hero-drone-poster.webp" aria-hidden="true"><source src="img/hero-drone.mp4" type="video/mp4"></video>
   <canvas id="bubbles" aria-hidden="true"></canvas>
   <canvas id="cannon" aria-hidden="true"></canvas>
+  <button class="fxswitch" id="fxtoggle" role="switch" aria-checked="true" aria-label="Foam animation">Foam animation <span class="trk"><span class="knob"></span></span><span class="st">ON</span></button>
   <div class="wrap">
     <div class="frogstage">
       <svg class="tent" viewBox="0 0 400 380" aria-hidden="true">
@@ -358,7 +365,7 @@ body.show-drafts .draft{display:block}
         <a class="btn btn-ghost" href="#book">Check my date</a>
       </div>
       <div class="chips"><span class="chip"><b>★ 5.0</b> on Google</span><span class="chip">Packages from $299</span><span class="chip">Crew included</span><span class="chip">Kids and grown-ups</span></div>
-      <button class="btn blast" id="blast" aria-pressed="false">Tap to blast foam</button><button class="btn fxtoggle" id="fxtoggle" aria-pressed="true">✨ Foam effects: On</button>
+      <button class="btn blast" id="blast" aria-pressed="false">Tap to blast foam</button>
     </div>
     <div class="hcar" aria-roledescription="carousel" aria-label="Foam Papi party photos">
       <div class="hslides" id="hslides"></div>
@@ -837,17 +844,17 @@ function mouth(){const cr=c.getBoundingClientRect(),ir=img.getBoundingClientRect
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);addEventListener('resize',size);size();
 function tick(){requestAnimationFrame(tick);if(!vis||document.documentElement.classList.contains('noanim')){if(P.length){P=[];x.clearRect(0,0,W,H)}return}
 const[mx,my,iw]=mouth();const k=Math.max(.6,iw/500);n++;
-const burst=(n%90)<18; // pulses of heavier spray
-for(let i=0;i<(burst?4:2);i++){const ang=(-75+Math.random()*95)*Math.PI/180,sp=(6+Math.random()*12)*k;
+const cyc=n%390,firing=cyc<210,burst=firing&&(cyc%70)<14; // fire ~3.5s, rest ~3s, repeat
+for(let i=0;i<(firing?(burst?3:1):0);i++){const ang=(-75+Math.random()*95)*Math.PI/180,sp=(6+Math.random()*12)*k;
 P.push({x:mx,y:my+(Math.random()-.5)*14*k,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,r:(6+Math.random()*10)*k,g:(.8+Math.random()*.7)*k,t:0,L:90+Math.random()*110,w:Math.random()*6.28,ws:.04+Math.random()*.08,wa:(Math.random()*.5)*k})}
 x.clearRect(0,0,W,H);P=P.filter(p=>p.t<p.L&&p.x<W+80);for(const p of P){p.t++;p.w+=p.ws;p.x+=p.vx+Math.cos(p.w)*p.wa*3;p.y+=p.vy+Math.sin(p.w)*p.wa*3;p.vx*=.985;p.vy=p.vy*.985+.035*k;p.r+=.18*p.g;
-const a=Math.min(1,p.t/6)*(1-p.t/p.L)*.92;
+const a=Math.min(1,p.t/6)*(1-p.t/p.L)*.78;
 const gr=x.createRadialGradient(p.x-p.r*.3,p.y-p.r*.35,p.r*.1,p.x,p.y,p.r);gr.addColorStop(0,'rgba(255,255,255,'+a+')');gr.addColorStop(.7,'rgba(240,250,255,'+a*.95+')');gr.addColorStop(1,'rgba(190,225,255,'+a*.5+')');
 x.fillStyle=gr;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}
 tick()})();
 /* foam effects on/off */
-(function(){const b=document.getElementById('fxtoggle');if(!b)return;const root=document.documentElement;
-function set(on,save){root.classList.toggle('noanim',!on);b.setAttribute('aria-pressed',on);b.textContent=on?'✨ Foam effects: On':'Foam effects: Off';if(save){try{localStorage.setItem('fp_fx',on?'on':'off')}catch(e){}if(window.track)track('foam_effects_toggle',{state:on?'on':'off'})}}
+(function(){const b=document.getElementById('fxtoggle');if(!b)return;const root=document.documentElement,st=b.querySelector('.st');
+function set(on,save){root.classList.toggle('noanim',!on);b.setAttribute('aria-checked',on);st.textContent=on?'ON':'OFF';if(save){try{localStorage.setItem('fp_fx',on?'on':'off')}catch(e){}if(window.track)track('foam_effects_toggle',{state:on?'on':'off'})}}
 let on=true;try{on=localStorage.getItem('fp_fx')!=='off'}catch(e){}set(on);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)b.hidden=true;
 b.onclick=()=>set(root.classList.contains('noanim'),1)})();
