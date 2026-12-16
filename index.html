@@ -106,7 +106,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .hero .wrap{grid-template-columns:minmax(0,.62fr) minmax(0,.95fr) minmax(0,1.25fr);gap:34px;max-width:1440px}
 .hero .herotext{padding-left:26px}
 .hero .herotext h1{font-size:clamp(30px,3.6vw,50px)}
-.hcar{position:relative;border-radius:26px;overflow:hidden;border:5px solid #fff;box-shadow:0 12px 0 var(--sky),0 28px 60px rgba(29,79,184,.3);aspect-ratio:4/3;background:#0b1250;transform:rotate(1deg);width:108%;margin-right:-8%}
+.hcar{position:relative;border-radius:26px;overflow:hidden;border:5px solid #fff;box-shadow:0 12px 0 var(--sky),0 28px 60px rgba(29,79,184,.3);aspect-ratio:4/3;background:#0b1250;transform:rotate(1deg);width:104%;margin-right:-4%}
 .hslides figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
 .hslides figure.on{opacity:1}
 .hslides .bgb{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.7)}
@@ -118,6 +118,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .hdots button[aria-current="true"]{background:var(--pink)}
 .frogcol{display:flex;flex-direction:column;align-items:center;gap:20px;align-self:center;margin-left:-30px}
 .frogcol .frogstage{margin:0 auto}
+.pwrby{font:700 13px/1 Fredoka,sans-serif;color:var(--navy);text-decoration:none;background:rgba(255,255,255,.85);border-radius:999px;padding:7px 12px;margin-top:-8px}
+.pwrby b{color:var(--pink)}
 .fxswitch{position:relative;z-index:6;display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:5px 6px 5px 12px;font:700 13px/1 Fredoka,sans-serif;color:var(--navy);cursor:pointer;box-shadow:0 3px 0 var(--navy);min-height:36px;gap:8px}
 .fxswitch .trk{position:relative;width:42px;height:23px;border-radius:999px;background:#c7d2e6;transition:background .2s}
 .fxswitch .knob{position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .2s}
@@ -359,6 +361,7 @@ body.show-drafts .draft{display:block}
       <div class="foampile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
       <button class="fxswitch" id="fxtoggle" role="switch" aria-checked="true" aria-label="Foam animation">Foam animation <span class="trk"><span class="knob"></span></span><span class="st">ON</span></button>
+      <a class="pwrby" href="https://foamdaddy.com" target="_blank" rel="noopener" data-ev="foamdaddy_click">Powered by <b>FoamDaddy</b></a>
     </div>
     <div class="herotext">
       <h1>Foam party rentals across <em>South Florida</em></h1>
@@ -543,7 +546,7 @@ body.show-drafts .draft{display:block}
       <div><a class="logo" href="#top"><img src="img/mascot.webp" alt="" width="46" height="46"><span><b>Foam Papi</b><small>SOUTH FLORIDA</small></span></a><p>Mobile foam parties for birthdays, schools, churches, camps, corporate and community events.</p></div>
       <div><h3>Contact</h3><a href="tel:+19546585766" data-ev="click_to_call">Call 954-658-5766</a><a href="sms:+19546585766" data-ev="click_to_text">Text 954-658-5766</a><a href="mailto:info@foampapisouthflorida.com">info@foampapisouthflorida.com</a><a href="https://www.instagram.com/foam_papi" data-ev="social_click">Instagram @foam_papi</a></div>
       <div><h3>Popular areas</h3><a href="#area">Foam parties in Davie</a><a href="#area">Foam parties in Weston</a><a href="#area">Foam parties in Pembroke Pines</a><a href="#area">Foam parties in Fort Lauderdale</a><a href="#area">Foam parties in Miami Lakes</a></div>
-      <div><h3>Info</h3><a href="#packages">Packages and pricing</a><a href="#faq">FAQ</a><a href="/blog">Foam party blog</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms and Conditions</a></div>
+      <div><h3>Info</h3><a href="#packages">Packages and pricing</a><a href="#faq">FAQ</a><a href="/blog">Foam party blog</a><a href="/equipment">Foam equipment (FoamDaddy)</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms and Conditions</a></div>
     </div>
     <p class="copy">© <span id="yr"></span> Foam Papi South Florida. Serving Broward, Miami-Dade and Palm Beach counties.</p>
   </div>
