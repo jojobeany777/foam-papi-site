@@ -204,6 +204,11 @@ input[type=range]{width:100%;accent-color:var(--pink);height:44px}
 .car{position:relative}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:26px;border:4px solid #fff;box-shadow:0 12px 0 var(--sky);scrollbar-width:none;background:#0b1250}
 .gal::-webkit-scrollbar{display:none}
+.vids{padding:70px 0}.vids h2{margin-bottom:24px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:980px}
+.vgrid figure{margin:0}.vgrid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;border:4px solid #fff;box-shadow:0 10px 0 var(--sky),0 22px 40px rgba(29,79,184,.22);background:#0b1250;display:block}
+.vgrid figcaption{font:700 15px Fredoka,sans-serif;color:var(--navy);margin-top:12px;text-align:center}
+@media(max-width:760px){.vgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory}.vgrid figure{scroll-snap-align:start}}
 .gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative;aspect-ratio:16/9;overflow:hidden}
 .gal .bgb{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.7)}
 .gal .fg{position:relative;width:100%;height:100%;object-fit:contain}
@@ -454,7 +459,7 @@ body.show-drafts .draft{display:block}
         <div class="gal" id="gal" tabindex="0"></div>
         <button class="arrow l" id="gprev" aria-label="Previous photo">←</button>
         <button class="arrow r" id="gnext" aria-label="Next photo">→</button>
-        <span class="counter" id="gcount" aria-live="polite">1 / 6</span>
+        <span class="counter" id="gcount" aria-live="polite">1 / 8</span>
       </div>
       <div class="dots" id="gdots"></div>
     </div>
@@ -462,6 +467,18 @@ body.show-drafts .draft{display:block}
 </section>
 
 
+
+<section class="vids reveal" aria-labelledby="vidh">
+  <div class="wrap">
+    <span class="brush">See it in action</span>
+    <h2 id="vidh">Watch the foam <span class="lt">fly.</span></h2>
+    <div class="vgrid">
+      <figure><video src="img/vid-foam-pit.mp4" poster="img/vid-foam-pit.webp" controls muted playsinline preload="none" data-ev="video_play"></video><figcaption>Kids in the foam pit</figcaption></figure>
+      <figure><video src="img/vid-foam-papi-cannon.mp4" poster="img/vid-foam-papi-cannon.webp" controls muted playsinline preload="none"></video><figcaption>The Foam Papi cannon</figcaption></figure>
+      <figure><video src="img/vid-foam-tent-slide.mp4" poster="img/vid-foam-tent-slide.webp" controls muted playsinline preload="none"></video><figcaption>Foam pit plus water slide</figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <section id="area" class="area-band reveal">
   <div class="wrap">
@@ -768,12 +785,14 @@ $('#req').addEventListener('submit',e=>{
 
 /* ---------- gallery ---------- */
 const PHOTOS=[
- ['img/party-backyard.webp','Backyard foam takeover',1],
- ['img/ig4.webp','Kids in the foam'],
- ['img/ig2.webp','Mountains of foam'],
- ['img/ig3.webp','Foam Papi on the cannon'],
- ['img/ig5.webp','Foam plus inflatable fun'],
- ['img/banner-frog.webp','Foam Papi party experience',1]
+ ['img/real-foam-pit-wide.webp','Foam pit setup with the Foam Papi tent',1],
+ ['img/real-cannon-inflatable.webp','Foam cannon next to an inflatable slide'],
+ ['img/real-kid-in-foam.webp','Buried in foam'],
+ ['img/real-cannon-playground-2.webp','Foam over the playground',1],
+ ['img/real-foam-papi-cannon.webp','The Foam Papi cannon in action'],
+ ['img/real-foam-blast.webp','Foam blast on the lawn'],
+ ['img/real-foam-waterslide.webp','Foam plus a water slide'],
+ ['img/party-backyard.webp','Backyard foam takeover',1]
 ];
 const gal=$('#gal');
 gal.innerHTML=PHOTOS.map(([src,cap,w],i)=>`<figure class="${w?'wide':''}" aria-label="${i+1} of ${PHOTOS.length}">${w?'':`<img class="bgb" src="${src}" alt="">`}<img class="fg" src="${src}" alt="${cap} at a Foam Papi foam party in South Florida" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('');
@@ -865,7 +884,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)b.hidden=true;
 b.onclick=()=>set(root.classList.contains('noanim'),1)})();
 
 /* hero photo carousel */
-(function(){const H=[['img/hero-crowd.webp','Foam Papi foam cannon over a crowd of families',1],['img/party-backyard.webp','Backyard foam takeover with the Foam Papi crew',1],['img/ig4.webp','Kids playing in deep foam next to inflatables'],['img/ig5.webp','Children having fun at an outdoor foam party'],['img/banner-frog.webp','Foam Papi party experience banner',1]];
+(function(){const H=[['img/real-foam-pit-kids.webp','Kids playing in a Foam Papi foam pit with the Foam Papi tent behind them',1],['img/real-cannon-playground.webp','Foam Papi cannon blasting foam across a school playground',1],['img/real-kid-in-foam.webp','A smiling boy buried up to his shoulders in foam'],['img/real-kids-foam-playground.webp','Kids running through foam at an outdoor Foam Papi party',1],['img/real-foam-waterslide.webp','Foam party next to a water slide with the Foam Papi tent'],['img/banner-frog.webp','Foam Papi party experience banner',1]];
 const box=document.getElementById('hslides');if(!box)return;
 box.innerHTML=H.map(([src,alt,w],i)=>`<figure class="${w?'wide':''}${i?'':' on'}">${w?'':`<img class="bgb" src="${src}" alt="">`}<img class="fg" src="${src}" alt="${alt}" ${i?'loading="lazy"':''}></figure>`).join('');
 const dots=document.getElementById('hdots');dots.innerHTML=H.map((h,i)=>`<button data-i="${i}" aria-label="Show photo ${i+1}" aria-current="${!i}"></button>`).join('');
