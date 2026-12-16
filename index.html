@@ -116,17 +116,19 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .hdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;z-index:2}
 .hdots button{width:11px;height:11px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff}
 .hdots button[aria-current="true"]{background:var(--pink)}
-.fxswitch{position:absolute;top:18px;right:24px;z-index:6;display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:7px 8px 7px 16px;font:700 15px/1 Fredoka,sans-serif;color:var(--navy);cursor:pointer;box-shadow:0 4px 0 var(--navy);min-height:44px}
+.frogcol{display:flex;flex-direction:column;align-items:center;gap:20px;align-self:center;margin-left:-30px}
+.frogcol .frogstage{margin:0 auto}
+.fxswitch{position:relative;z-index:6;display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:7px 8px 7px 16px;font:700 15px/1 Fredoka,sans-serif;color:var(--navy);cursor:pointer;box-shadow:0 4px 0 var(--navy);min-height:44px}
 .fxswitch .trk{position:relative;width:52px;height:28px;border-radius:999px;background:#c7d2e6;transition:background .2s}
 .fxswitch .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .2s}
 .fxswitch .st{font:400 12px/1 Bungee;min-width:30px}
 .fxswitch[aria-checked="true"] .trk{background:var(--pink)}
 .fxswitch[aria-checked="true"] .knob{left:27px}
-@media(max-width:860px){.fxswitch{top:12px;right:12px;font-size:13px;padding:5px 6px 5px 12px}}
+@media(max-width:1100px){.frogcol{margin-left:0}}@media(max-width:860px){.fxswitch{font-size:13px;padding:5px 6px 5px 12px}}
 html.noanim #cannon,html.noanim #trail{display:none}
 html.noanim .frogstage .frog,html.noanim .logo img{animation:none}
 @media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.frogstage{margin:0 auto}.hcar{margin-right:auto}.hcar{grid-column:1/-1;max-width:900px;width:100%;margin:10px auto 0;transform:none;aspect-ratio:16/9}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.frogstage{max-width:250px}.hero .herotext{padding-left:0}.hero{padding-top:70px}.hcar{margin-right:0}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.frogstage{max-width:250px}.hero .herotext{padding-left:0}.hcar{margin-right:0}}
 @keyframes frogbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.5deg)}}
 
 .hero h1{font-size:clamp(34px,5vw,58px);color:var(--navy);max-width:15ch}
@@ -342,8 +344,8 @@ body.show-drafts .draft{display:block}
 <section class="hero" id="top">
   <video id="herovid" autoplay muted loop playsinline preload="auto" poster="img/hero-drone-poster.webp" aria-hidden="true"><source src="img/hero-drone.mp4" type="video/mp4"></video>
   <canvas id="cannon" aria-hidden="true"></canvas>
-  <button class="fxswitch" id="fxtoggle" role="switch" aria-checked="true" aria-label="Foam animation">Foam animation <span class="trk"><span class="knob"></span></span><span class="st">ON</span></button>
   <div class="wrap">
+    <div class="frogcol">
     <div class="frogstage">
       <svg class="tent" viewBox="0 0 400 380" aria-hidden="true">
         <defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5fdcff"/><stop offset="1" stop-color="#1d9fe0"/></linearGradient></defs>
@@ -355,6 +357,8 @@ body.show-drafts .draft{display:block}
       </svg>
       <img class="frog" src="img/frog-cannon-r.webp" alt="Foam Papi, the frog mascot in pink sunglasses, firing foam from his foam cannon under a Foam Papi tent" width="673" height="394" fetchpriority="high">
       <div class="foampile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+      <button class="fxswitch" id="fxtoggle" role="switch" aria-checked="true" aria-label="Foam animation">Foam animation <span class="trk"><span class="knob"></span></span><span class="st">ON</span></button>
     </div>
     <div class="herotext">
       <h1>Foam party rentals across <em>South Florida</em></h1>
