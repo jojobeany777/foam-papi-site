@@ -129,7 +129,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 @media(max-width:1100px){.frogcol{margin-left:0}}@media(max-width:860px){.fxswitch{font-size:12px}}
 html.noanim #cannon,html.noanim #trail{display:none}
 html.noanim .frogstage .frog,html.noanim .logo img{animation:none}
-@media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.frogstage{margin:0 auto}.hcar{margin-right:auto}.hcar{grid-column:1/-1;max-width:900px;width:100%;margin:10px auto 0;transform:none;aspect-ratio:16/9}}
+@media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.frogstage{margin:0 auto}.hcar{margin-right:auto}.carcol{grid-column:1/-1}.hcar{max-width:900px;width:100%;margin:10px auto 0;transform:none;aspect-ratio:16/9}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.frogstage{max-width:250px}.hero .herotext{padding-left:0}.hcar{margin-right:0}}
 @keyframes frogbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.5deg)}}
 
@@ -140,7 +140,7 @@ html.noanim .frogstage .frog,html.noanim .logo img{animation:none}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--navy)}
 .chip b{color:#e0a100}
-.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}.hrow .blast{margin-top:0}
+.carcol{min-width:0}.grevrow{display:flex;justify-content:center;margin-top:34px}
 .greview{background:#fff;color:var(--navy);border:2px solid #e3eaf7;box-shadow:0 6px 0 #d6e3f5,0 14px 30px rgba(29,79,184,.18);padding:10px 22px 10px 14px;gap:12px;font-size:17px;position:relative;z-index:3}
 .greview:hover{transform:translateY(-2px)}.greview .gg{width:30px;height:30px;flex:none}.greview span{display:flex;flex-direction:column;gap:3px;text-align:left}.greview small{font-size:12px;color:#f5a400;letter-spacing:.02em}
 .blast{margin-top:14px;position:relative;z-index:3;background:#fff;border:2px solid var(--pink);color:var(--pink)}
@@ -388,14 +388,16 @@ body.show-drafts .draft{display:block}
         <a class="btn btn-ghost" href="#book">Check my date</a>
       </div>
       <div class="chips"><a class="chip" href="https://www.google.com/maps/place/?q=place_id:ChIJfVtJ5xAJ2YgRv7EnU4QTHK8" target="_blank" rel="noopener" data-ev="google_reviews_click"><b>★ 5.0</b> on Google</a><span class="chip">Packages from $299</span><span class="chip">Crew included</span><span class="chip">Kids and grown-ups</span></div>
-      <div class="hrow"><a class="btn greview" href="https://search.google.com/local/writereview?placeid=ChIJfVtJ5xAJ2YgRv7EnU4QTHK8" target="_blank" rel="noopener" data-ev="google_review_write"><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg><span><small>★★★★★ Loved your party?</small>Leave us a Google review</span></a>
-      <button class="btn blast" id="blast">Tap to blast foam</button></div>
+      <button class="btn blast" id="blast">Tap to blast foam</button>
     </div>
+    <div class="carcol">
     <div class="hcar" aria-roledescription="carousel" aria-label="Foam Papi party photos">
       <div class="hslides" id="hslides"></div>
       <button class="arrow l" id="hprev" aria-label="Previous photo">←</button>
       <button class="arrow r" id="hnext" aria-label="Next photo">→</button>
       <div class="hdots" id="hdots"></div>
+    </div>
+    <div class="grevrow"><a class="btn greview" href="https://search.google.com/local/writereview?placeid=ChIJfVtJ5xAJ2YgRv7EnU4QTHK8" target="_blank" rel="noopener" data-ev="google_review_write"><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg><span><small>★★★★★ Loved your party?</small>Leave us a Google review</span></a></div>
     </div>
 
   </div>
