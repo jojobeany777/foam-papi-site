@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team SMS Alert Opt-In | Foam Papi South Florida</title>
+<meta name="description" content="Authorized Foam Papi South Florida team members can enroll in internal new-lead and booking-request SMS alerts.">
+<link rel="canonical" href="https://www.foampapisouthflorida.com/team-sms-opt-in">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2fbff;--navy:#0b1f5c;--pink:#ff2d95;--line:#bdebfa;--mute:#3f557f;--sky:#9fe7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font:500 17px/1.65 Fredoka,system-ui,sans-serif}
+header,footer{max-width:900px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--navy)}.logo img{width:44px;height:44px;border-radius:50%;border:3px solid #22c7ef}
+.logo b{font:400 20px Bungee;color:var(--pink)}a{color:var(--pink)}
+main{max-width:900px;margin:0 auto 40px;padding:32px 24px;background:#fff;border:3px solid var(--line);border-radius:28px;box-shadow:0 8px 0 #dff7ff}
+h1,h2{font-family:Bungee,sans-serif;font-weight:400;line-height:1.1;text-transform:uppercase}h1{font-size:clamp(28px,5vw,44px);text-shadow:3px 3px 0 #ffc6e1}h2{font-size:20px;margin-top:1.8em}
+p,li{color:var(--mute)}strong{color:var(--navy)}
+footer a{color:var(--mute);text-decoration:none;font-weight:600}
+label{display:block;font-weight:700;margin:14px 0 6px}input[type=tel],input[type=text]{font:500 16px Fredoka;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--navy);min-height:48px}
+.consent{display:flex;gap:10px;font-weight:500;font-size:15px;color:var(--mute)}.consent input{width:22px;height:22px;flex:none;margin-top:3px}
+button{font:700 16px Fredoka;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:14px 26px;min-height:48px;cursor:pointer;margin-top:16px;box-shadow:0 5px 0 #c3176e}
+.hp{position:absolute;left:-9999px}#status{font-weight:700;min-height:1.6em}
+</style></head><body>
+<header><a class="logo" href="/"><img src="/img/mascot.webp" alt=""><b>Foam Papi</b></a><a href="/">Back to website →</a></header>
+<main>
+<h1>Team SMS Alert Opt-In</h1>
+<p>Enroll a business mobile number to receive internal notifications when a new Foam Papi lead or booking request arrives.</p>
+<h2>Stay ready for the next party lead.</h2>
+<p>This enrollment is intended only for authorized Foam Papi South Florida owners and team members. Customers and website visitors should not use this form.</p>
+<form id="optin" novalidate>
+  <div class="hp" aria-hidden="true"><label for="companyWebsite">Company website</label><input type="text" id="companyWebsite" name="companyWebsite" tabindex="-1" autocomplete="off"></div>
+  <label for="team-phone">Business mobile number *</label>
+  <input id="team-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(954) 555-0123" required>
+  <p style="font-size:14px;margin:6px 0 0">Enter a U.S. mobile number that belongs to an authorized Foam Papi team member.</p>
+  <label class="consent"><input type="checkbox" name="smsConsent" required><span>I agree to receive recurring internal new-lead and booking-request text alerts from Foam Papi South Florida. Message frequency varies based on website inquiries. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is not a condition of employment or purchase. View our <a href="/terms-and-conditions">Terms &amp; Conditions</a> and <a href="/privacy-policy">Privacy Policy</a>.</span></label>
+  <button type="submit">Enroll in team SMS alerts</button>
+  <p id="status" role="status" aria-live="polite"></p>
+</form>
+<h2>What to expect</h2>
+<ul><li>Internal new-lead and booking-request notifications</li><li>Message frequency varies with website inquiry activity</li><li>Reply STOP to opt out or HELP for assistance</li></ul>
+</main>
+<footer><a href="/">Home</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/privacy-policy">Privacy Policy</a><a href="mailto:info@foampapisouthflorida.com">Contact</a></footer>
+<script>
+{const f=document.getElementById('optin'),s=document.getElementById('status');
+f.addEventListener('submit',e=>{e.preventDefault();
+ const phone=f.phone.value.trim(),ok=f.smsConsent.checked;
+ if(phone.replace(/\D/g,'').length<10){s.textContent='Please enter a 10-digit U.S. mobile number.';return}
+ if(!ok){s.textContent='Please check the consent box to enroll.';return}
+ s.textContent='Sending...';
+ fetch('/api/team-optin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,smsConsent:true,companyWebsite:f.companyWebsite.value,consentText:f.querySelector('.consent span').textContent,page:location.href})})
+  .then(r=>{if(!r.ok)throw r;s.textContent='You are enrolled. A confirmation text is on its way.';f.reset()})
+  .catch(()=>{s.textContent='Something went wrong. Please try again or email info@foampapisouthflorida.com.'})});}
+</script></body></html>

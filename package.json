@@ -1,0 +1,6 @@
+{
+  "name": "foam-papi-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" }
+}
