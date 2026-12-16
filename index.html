@@ -123,7 +123,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .fxswitch[aria-checked="true"] .trk{background:var(--pink)}
 .fxswitch[aria-checked="true"] .knob{left:27px}
 @media(max-width:860px){.fxswitch{top:12px;right:12px;font-size:13px;padding:5px 6px 5px 12px}}
-html.noanim #cannon,html.noanim #bubbles,html.noanim #trail{display:none}
+html.noanim #cannon,html.noanim #trail{display:none}
 html.noanim .frogstage .frog,html.noanim .logo img{animation:none}
 @media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.frogstage{margin:0 auto}.hcar{margin-right:auto}.hcar{grid-column:1/-1;max-width:900px;width:100%;margin:10px auto 0;transform:none;aspect-ratio:16/9}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.frogstage{max-width:250px}.hero .herotext{padding-left:0}.hero{padding-top:70px}.hcar{margin-right:0}}
@@ -341,7 +341,6 @@ body.show-drafts .draft{display:block}
 <main id="main">
 <section class="hero" id="top">
   <video id="herovid" autoplay muted loop playsinline preload="auto" poster="img/hero-drone-poster.webp" aria-hidden="true"><source src="img/hero-drone.mp4" type="video/mp4"></video>
-  <canvas id="bubbles" aria-hidden="true"></canvas>
   <canvas id="cannon" aria-hidden="true"></canvas>
   <button class="fxswitch" id="fxtoggle" role="switch" aria-checked="true" aria-label="Foam animation">Foam animation <span class="trk"><span class="knob"></span></span><span class="st">ON</span></button>
   <div class="wrap">
@@ -365,7 +364,7 @@ body.show-drafts .draft{display:block}
         <a class="btn btn-ghost" href="#book">Check my date</a>
       </div>
       <div class="chips"><span class="chip"><b>★ 5.0</b> on Google</span><span class="chip">Packages from $299</span><span class="chip">Crew included</span><span class="chip">Kids and grown-ups</span></div>
-      <button class="btn blast" id="blast" aria-pressed="false">Tap to blast foam</button>
+      <button class="btn blast" id="blast">Tap to blast foam</button>
     </div>
     <div class="hcar" aria-roledescription="carousel" aria-label="Foam Papi party photos">
       <div class="hslides" id="hslides"></div>
@@ -774,25 +773,9 @@ $('#iggrid').innerHTML=IG.map((id,i)=>`<a href="https://www.instagram.com/p/${id
 $('#faqs').innerHTML=FAQ.map(([q,a,d])=>`<details><summary>${q}</summary><p>${a}</p>${d?`<p class="draft">${d}</p>`:''}</details>`).join('');
 $('#faqs').addEventListener('toggle',e=>{if(e.target.open)track('faq_open',{question:e.target.querySelector('summary').textContent})},true);
 
-/* ---------- bubbles canvas ---------- */
-const cv=$('#bubbles'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let B=[],W=0,H=0,blast=false;
-function size(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio}
-const ro=new ResizeObserver(size);ro.observe(cv);
-function spawn(x,y,n,big){for(let i=0;i<n;i++)B.push({x:x??Math.random()*W,y:y??H+20,r:(big?8:4+Math.random()*14)*devicePixelRatio*(.6+Math.random()),vx:(Math.random()-.5)*(big?6:.6),vy:-(big?2+Math.random()*5:.4+Math.random()*1.2),a:1,h:Math.random()<.5?320:190})}
-function frame(){
-  cx.clearRect(0,0,W,H);
-  if(B.length<70&&Math.random()<(blast?.9:.18))spawn(null,null,1);
-  for(const b of B){b.x+=b.vx+Math.sin(b.y/60)*.3;b.y+=b.vy;b.vx*=.99;if(b.y<H*.15)b.a-=.01;
-    const g=cx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.35,b.r*.1,b.x,b.y,b.r);
-    g.addColorStop(0,`rgba(255,255,255,${.9*b.a})`);g.addColorStop(.6,`hsla(${b.h},100%,80%,${.18*b.a})`);g.addColorStop(1,`hsla(${b.h},100%,70%,${.55*b.a})`);
-    cx.fillStyle=g;cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill()}
-  B=B.filter(b=>b.a>0&&b.y>-50);
-  requestAnimationFrame(frame);
-}
-if(!reduce)frame();
-$('.hero').addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=cv.getBoundingClientRect();spawn((e.clientX-r.left)*devicePixelRatio,(e.clientY-r.top)*devicePixelRatio,18,1)});
-$('#blast').onclick=()=>{blast=!blast;$('#blast').setAttribute('aria-pressed',blast);$('#blast').textContent=blast?'Foam overload! Tap to calm':'Tap to blast foam';if(blast){spawn(W*.12,H*.45,40,1);track('foam_blast')}};
+/* ---------- blast button: big burst from the frog's cannon ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#blast').onclick=()=>{if(window.fpCannonBlast)window.fpCannonBlast();track('foam_blast')};
 
 /* ---------- foam that follows the mouse ---------- */
 {const tc=$('#trail'),tx=tc.getContext('2d');let T=[],run=false,lx=0,ly=0;const dpr=devicePixelRatio||1;
@@ -838,14 +821,14 @@ update();
 /* Foam cannon: puffs fly out of the frog's cannon toward the words and carousel */
 (function(){const c=document.getElementById('cannon');if(!c)return;const x=c.getContext('2d');const img=document.querySelector('.frogstage .frog');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){c.remove();return}
-let P=[],W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),vis=true,n=0;
+let P=[],W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),vis=true,n=0,boost=0;window.fpCannonBlast=()=>{boost=90};
 function size(){const r=c.getBoundingClientRect();W=c.width=r.width*dpr;H=c.height=r.height*dpr}
 function mouth(){const cr=c.getBoundingClientRect(),ir=img.getBoundingClientRect();return[(ir.left-cr.left+ir.width*.9)*dpr,(ir.top-cr.top+ir.height*.5)*dpr,ir.width*dpr]}
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);addEventListener('resize',size);size();
 function tick(){requestAnimationFrame(tick);if(!vis||document.documentElement.classList.contains('noanim')){if(P.length){P=[];x.clearRect(0,0,W,H)}return}
 const[mx,my,iw]=mouth();const k=Math.max(.6,iw/500);n++;
-const cyc=n%390,firing=cyc<210,burst=firing&&(cyc%70)<14; // fire ~3.5s, rest ~3s, repeat
-for(let i=0;i<(firing?(burst?3:1):0);i++){const ang=(-75+Math.random()*95)*Math.PI/180,sp=(6+Math.random()*12)*k;
+const cyc=n%390,firing=cyc<210||boost>0,burst=boost>0||(firing&&(cyc%70)<14); if(boost>0)boost--; // fire ~3.5s, rest ~3s, repeat
+for(let i=0;i<(firing?(burst?(boost>0?6:3):1):0);i++){const ang=(-75+Math.random()*95)*Math.PI/180,sp=(6+Math.random()*12)*k;
 P.push({x:mx,y:my+(Math.random()-.5)*14*k,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,r:(6+Math.random()*10)*k,g:(.8+Math.random()*.7)*k,t:0,L:90+Math.random()*110,w:Math.random()*6.28,ws:.04+Math.random()*.08,wa:(Math.random()*.5)*k})}
 x.clearRect(0,0,W,H);P=P.filter(p=>p.t<p.L&&p.x<W+80);for(const p of P){p.t++;p.w+=p.ws;p.x+=p.vx+Math.cos(p.w)*p.wa*3;p.y+=p.vy+Math.sin(p.w)*p.wa*3;p.vx*=.985;p.vy=p.vy*.985+.035*k;p.r+=.18*p.g;
 const a=Math.min(1,p.t/6)*(1-p.t/p.L)*.78;
