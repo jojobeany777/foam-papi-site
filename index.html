@@ -121,6 +121,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop
 .pwrby{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 Fredoka,sans-serif;color:var(--navy);text-decoration:none;background:rgba(255,255,255,.9);border-radius:999px;padding:5px 14px 5px 14px;margin-top:-8px;box-shadow:0 4px 14px rgba(10,40,80,.12)}
 .pwrby img{height:38px;width:auto;display:block}
 .fxswitch{position:relative;z-index:6;display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:5px 6px 5px 12px;font:700 13px/1 Fredoka,sans-serif;color:var(--navy);cursor:pointer;box-shadow:0 3px 0 var(--navy);min-height:36px;gap:8px}
+.fxswitch[hidden],.blast[hidden]{display:none}
 .fxswitch .trk{position:relative;width:42px;height:23px;border-radius:999px;background:#c7d2e6;transition:background .2s}
 .fxswitch .knob{position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .2s}
 .fxswitch .st{font:400 10px/1 Bungee;min-width:26px}
@@ -284,8 +285,8 @@ details p{margin:0 0 18px;color:var(--mute)}
 .book-band .brush{color:var(--pink2)}.book-band .lede{color:#dbeaff}
 .book{display:grid;grid-template-columns:1.3fr .9fr;gap:28px;align-items:start}
 @media(max-width:900px){.book{grid-template-columns:1fr}}
-form.req{background:#fff;color:var(--navy);border-radius:var(--r);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 10px 0 var(--sky)}
-@media(max-width:600px){form.req{grid-template-columns:1fr}}
+.req{background:#fff;color:var(--navy);border-radius:var(--r);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 10px 0 var(--sky)}
+@media(max-width:600px){.req{grid-template-columns:1fr}}
 .f{display:flex;flex-direction:column;gap:6px}
 .sms-optin[hidden]{display:none!important}
 .f.full{grid-column:1/-1}
@@ -305,8 +306,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
 .done img{width:120px;margin:0 auto 10px;border-radius:50%;animation:bob 2s infinite}
 
 .scrim{position:fixed;inset:0;background:rgba(11,18,80,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;color:var(--navy);z-index:61;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);display:flex;flex-direction:column;padding:22px;border-left:4px solid var(--cyan)}
-.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;color:var(--navy);z-index:61;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),visibility 0s .35s;display:flex;flex-direction:column;padding:22px;border-left:4px solid var(--cyan)}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none;visibility:visible;transition-delay:0s}
 .drawer header{position:static;background:none;border:0;display:flex;justify-content:space-between;align-items:center;backdrop-filter:none}
 .drawer .items{flex:1;overflow:auto}
 .x{background:var(--ice);color:var(--navy);width:44px;padding:0;justify-content:center}
@@ -555,10 +556,10 @@ body.show-drafts .draft{display:block}
         <div class="f"><label for="dt">Party date</label><input id="dt" name="date" type="date" required><span class="hint" id="dthint"></span></div>
         <div class="f"><label for="tm">Start time</label><select id="tm" name="time"></select></div>
         <div class="f"><label for="et">Event type</label><select id="et" name="event_type"></select></div>
-        <div class="f"><label for="gs">Guests</label><input id="gs" name="guests" type="number" min="1" inputmode="numeric" value="25"></div>
+        <div class="f"><label for="gs">Guests</label><input id="gs" name="guests" type="number" min="1" step="1" required inputmode="numeric" value="25"></div>
         <div class="f full"><label for="ad">Event address or ZIP</label><input id="ad" name="address" autocomplete="street-address" required><span class="hint" id="adhint"></span></div>
         <div class="f full"><label for="nt">Anything else? (surface, parking, theme)</label><textarea id="nt" name="notes" rows="3"></textarea></div>
-        <div class="f full" style="position:absolute;left:-9999px" aria-hidden="true"><label for="cw">Company website</label><input id="cw" name="companyWebsite" tabindex="-1" autocomplete="off"></div>
+        <div class="f full" style="position:absolute;left:-9999px" aria-hidden="true"><label for="cw">Leave this empty</label><input id="cw" name="hp_check" tabindex="-1" autocomplete="off"></div>
         <label class="f full sms-optin" hidden style="flex-direction:row;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--mute)"><input type="checkbox" name="smsConsent" value="yes" style="width:22px;min-height:22px;margin-top:2px;flex:none"><span>Optional: text me about my inquiry, availability, estimate, booking and event updates from Foam Papi Booking Updates. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is not a condition of purchase. See our <a href="/terms-and-conditions">Terms</a> and <a href="/privacy-policy">Privacy Policy</a>.</span></label>
         <p class="err full f" id="formerr" role="alert"></p>
         <div class="f full"><button class="btn-pink" style="justify-content:center">Send my party request</button>
@@ -623,7 +624,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function track(name,params={}){
   try{gtag('event',name,params)}catch(e){}
   const li=document.createElement('li');li.textContent=name+(params.item_name?' · '+params.item_name:params.value?' · $'+params.value:'');
-  $('#evlog').prepend(li);
+  const log=$('#evlog');if(log)log.prepend(li); /* the log only exists in preview, not on the live site */
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a)track(a.dataset.ev,{link_url:a.href})});
 
@@ -656,9 +657,9 @@ const ADDS=[
  {id:'spr',name:'Run-Through Inflatable Sprinkler',price:89.99,d:'Interactive sprinkler fun sized for kids and grown-ups.',i:'drop'}
 ];
 const COUNTIES={
- br:{name:'Broward',fee:0,cities:['Davie','Sunrise','Southwest Ranches','Weston','Cooper City','Plantation','Pembroke Pines','Miramar','Fort Lauderdale','Hollywood','Coral Springs','Parkland','Tamarac','Coconut Creek','Pompano Beach','Deerfield Beach','Lauderhill','Margate','Hallandale Beach','Dania Beach'],zip:[[33004,33004],[33009,33009],[33019,33029],[33060,33077],[33301,33394],[33441,33443]]},
- md:{name:'Miami-Dade',fee:50,cities:['Miami Lakes','Doral','Hialeah','Aventura','North Miami','Miami Gardens','Miami','Coral Gables','Kendall','Homestead'],zip:[[33010,33018],[33030,33039],[33054,33056],[33101,33299]]},
- pb:{name:'Palm Beach',fee:50,cities:['Boca Raton','Delray Beach','Boynton Beach','Lake Worth','Wellington','West Palm Beach','Jupiter'],zip:[[33401,33499]]}
+ br:{name:'Broward',fee:0,cities:['Davie','Sunrise','Southwest Ranches','Weston','Cooper City','Plantation','Pembroke Pines','Miramar','Fort Lauderdale','Hollywood','Coral Springs','Parkland','Tamarac','Coconut Creek','Pompano Beach','Deerfield Beach','Lauderhill','Margate','Hallandale Beach','Dania Beach'],also:['Broward','Oakland Park','Wilton Manors','North Lauderdale','Lauderdale Lakes','Lauderdale-by-the-Sea','Lauderdale by the Sea','Lighthouse Point','Hillsboro Beach','Pembroke Park','West Park','Hallandale','Dania','Ft Lauderdale','Ft. Lauderdale'],zip:[[33004,33004],[33008,33009],[33019,33029],[33060,33069],[33071,33077],[33081,33084],[33093,33093],[33097,33097],[33301,33394],[33441,33443]]},
+ md:{name:'Miami-Dade',fee:50,cities:['Miami Lakes','Doral','Hialeah','Aventura','North Miami','Miami Gardens','Miami','Coral Gables','Kendall','Homestead'],also:['Miami-Dade','Miami Beach','Miami Springs','Miami Shores','North Miami Beach','South Miami','Hialeah Gardens','Sunny Isles','Key Biscayne','Palmetto Bay','Pinecrest','Cutler Bay','Opa-locka','Surfside','Bal Harbour','Medley','Sweetwater','Florida City'],zip:[[33002,33002],[33010,33018],[33030,33035],[33039,33039],[33054,33056],[33090,33090],[33092,33092],[33101,33299]]},
+ pb:{name:'Palm Beach',fee:50,cities:['Boca Raton','Delray Beach','Boynton Beach','Lake Worth','Wellington','West Palm Beach','Jupiter'],also:['Palm Beach','Palm Beach Gardens','North Palm Beach','Royal Palm Beach','Riviera Beach','Greenacres','Palm Springs','Lantana','Juno Beach','Highland Beach','Tequesta','Loxahatchee','Belle Glade'],zip:[[33401,33439],[33444,33454],[33456,33470],[33472,33474],[33476,33499]]}
 };
 const DEPOSIT_PCT=0.5;
 const FAQ=[
@@ -674,7 +675,7 @@ const FAQ=[
 
 /* ---------- state ---------- */
 let cart={pkg:null,adds:{}},county=null,etype='backyard';
-try{const s=JSON.parse(localStorage.getItem('fp_cart')||'null');if(s&&typeof s==='object')cart={pkg:s.pkg||null,adds:s.adds||{}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('fp_cart')||'null');if(s&&typeof s==='object'){cart.pkg=PKGS.some(p=>p.id===s.pkg)?s.pkg:null;for(const a of ADDS){const q=Math.floor(Number(s.adds&&s.adds[a.id]));if(q>0)cart.adds[a.id]=Math.min(5,q)}}}catch(e){}
 const save=()=>{try{localStorage.setItem('fp_cart',JSON.stringify(cart))}catch(e){}};
 
 /* ---------- render: types ---------- */
@@ -687,7 +688,7 @@ $('#et').addEventListener('change',e=>setType(e.target.value));
 /* ---------- render: packages ---------- */
 function recPkg(g){return g<=30?'fun':g<=70?'plus':'extreme'}
 function renderPkgs(){
-  const g=+$('#guests').value,r=recPkg(g);
+  const g=Math.max(1,Math.floor(+$('#gs').value)||25),r=recPkg(g);
   $('#pkgs').innerHTML=PKGS.map(p=>{const inC=cart.pkg===p.id,isR=p.id===r;
     return `<article class="pkg${p.hot?' hot':''}${isR?' rec':''}">${isR?'<span class="tag">Best fit for your crowd</span>':p.hot?'<span class="tag">Crowd favorite</span>':''}
     <h3>${p.name}</h3><div class="price"><small>from </small>$${p.price}</div><span class="hint">${p.hrs} hour${p.hrs>1?'s':''} of foam</span>
@@ -697,6 +698,7 @@ function renderPkgs(){
   $('#rec').innerHTML=g>100?`For <b>${g}+ guests</b> we suggest <b>${rp.name}</b> and a quick call so we can plan staffing and extra foam.`:`For <b>${g} guests</b> we suggest <b>${rp.name}</b>.`;
 }
 $('#guests').addEventListener('input',e=>{$('#gout').value=e.target.value;$('#gs').value=e.target.value;renderPkgs()});
+$('#gs').addEventListener('input',e=>{const g=Math.floor(+e.target.value);if(g>0){$('#guests').value=g;$('#gout').value=g;renderPkgs()}});
 $('#guests').addEventListener('change',e=>track('guest_estimate',{value:+e.target.value}));
 $('#pkgs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PKGS.find(x=>x.id===b.dataset.p);
   if(cart.pkg===p.id){openCart();return}
@@ -723,7 +725,7 @@ function totals(){
 function cartHTML(t,inDrawer){
   if(!t.lines.length)return `<p class="empty">Your cart is empty. Pick a package to get the party started.</p>${inDrawer?'':'<a class="btn btn-ghost" href="#packages">See packages</a>'}`;
   return t.lines.map(l=>`<div class="line"><div><div>${esc(l.name)}</div>${l.k==='add'?`<span class="qty"><button data-dec="${l.id}" aria-label="One less">−</button>${l.q}<button data-inc="${l.id}" aria-label="One more">+</button></span>`:''} <button class="rm" data-rm="${l.k}:${l.id}">Remove</button></div><b>${money(l.price*l.q)}</b></div>`).join('')+
-  `<div class="line"><span>Travel (${county?COUNTIES[county].name:'set your address'})</span><b>${county?(t.fee?money(t.fee):'Included'):'TBD'}</b></div>
+  `<div class="line"><span>Travel (${county?COUNTIES[county].name:$('#ad').value.trim()?'we will confirm':'set your address'})</span><b>${county?(t.fee?money(t.fee):'Included'):'TBD'}</b></div>
    <div class="line tot"><span>Estimated total</span><span>${money(t.total)}</span></div>
    <p class="hint">Pay nothing today. Once we confirm, a 50% deposit (about ${money(Math.round(t.total*DEPOSIT_PCT))}) locks in your date.</p>`;
 }
@@ -739,13 +741,19 @@ document.addEventListener('click',e=>{
   if(d.dataset.inc)cart.adds[d.dataset.inc]=Math.min(5,(cart.adds[d.dataset.inc]||0)+1);
   if(d.dataset.dec){const id=d.dataset.dec;cart.adds[id]--;if(cart.adds[id]<1)delete cart.adds[id]}
   if(d.dataset.rm){const [k,id]=d.dataset.rm.split(':');if(k==='pkg')cart.pkg=null;else delete cart.adds[id];track('remove_from_cart',{item_id:id})}
+  const box=d.closest('#citems,#sumlist'),attr=['inc','dec','rm'].find(k=>d.dataset[k]),val=d.dataset[attr];
   save();update();
+  /* the list was redrawn, so put keyboard focus back where it was */
+  const again=box&&box.querySelector(`[data-${attr}="${val}"]`);if(again)again.focus();else if(box&&box.id==='citems')$('#cclose').focus();
 });
-function openCart(){document.getElementById('cartwrap').classList.add('open');$('#cclose').focus();const t=totals();track('view_cart',{currency:'USD',value:t.total})}
-function closeCart(){document.getElementById('cartwrap').classList.remove('open')}
+let cartOpener=null;
+function openCart(){cartOpener=document.activeElement;document.getElementById('cartwrap').classList.add('open');$('#cclose').focus();const t=totals();track('view_cart',{currency:'USD',value:t.total})}
+function closeCart(){const w=document.getElementById('cartwrap');if(!w.classList.contains('open'))return;w.classList.remove('open');(cartOpener&&cartOpener.isConnected&&cartOpener!==document.body?cartOpener:$('#cartbtn')).focus({preventScroll:true})}
 $('#cartbtn').onclick=openCart;$('#mcart').onclick=openCart;$('#cclose').onclick=closeCart;$('#scrim').onclick=closeCart;
 $('#ccheck').onclick=()=>{closeCart();const t=totals();track('begin_checkout',{currency:'USD',value:t.total})};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();
+  if(e.key==='Tab'&&$('#cartwrap').classList.contains('open')){const f=$$('.drawer button,.drawer a[href]'),a=f[0],z=f[f.length-1],cur=document.activeElement;
+    if(!cur.closest('.drawer')||(e.shiftKey&&cur===a)||(!e.shiftKey&&cur===z)){e.preventDefault();(e.shiftKey?z:a).focus()}}});
 
 /* ---------- service area ---------- */
 const CTEXT={br:'Our primary service area includes Davie, Sunrise, Southwest Ranches, Weston, Cooper City, Plantation, Pembroke Pines, Miramar, Fort Lauderdale, Hollywood, Coral Springs, Parkland, Tamarac, Coconut Creek, Pompano Beach, Deerfield Beach and surrounding Broward County towns. No travel fee.',
@@ -759,15 +767,24 @@ $('.fmap').addEventListener('click',e=>{const b=e.target.closest('.spot');if(b){
 showCounty('br');
 function findCounty(v){
   v=String(v).trim().toLowerCase();if(!v)return null;
-  const z=(v.match(/\b(3\d{4})\b/)||[])[1];
-  for(const [k,c] of Object.entries(COUNTIES)){
-    if(z&&c.zip.some(([a,b])=>+z>=a&&+z<=b))return k;
-    if(c.cities.some(ci=>v.includes(ci.toLowerCase())))return k;
-  }return null;
+  /* the city named last wins, so "Hollywood Blvd, Miami" is Miami; ties go to the longer name */
+  let city=null,end=-1,len=0;
+  for(const [k,c] of Object.entries(COUNTIES))for(const n of [...c.cities,...c.also]){
+    const i=v.lastIndexOf(n.toLowerCase()),e=i+n.length;
+    if(i<0||/[a-z]/.test(v[i-1]||'')||/[a-z]/.test(v[e]||''))continue;
+    if(e>end||(e===end&&n.length>len)){city=k;end=e;len=n.length}
+  }
+  /* a ZIP beats a city name, unless it is really a street number at the start */
+  const z=[...v.matchAll(/\b\d{5}\b/g)].pop();
+  if(z&&!(z.index===0&&v.length>5&&(city||/^\d{5}\s+(?!fl)[a-z0-9]/.test(v)))){
+    const hit=Object.entries(COUNTIES).find(([,c])=>c.zip.some(([a,b])=>+z[0]>=a&&+z[0]<=b));
+    return hit?hit[0]:null;
+  }
+  return city;
 }
 $('#areaf').addEventListener('submit',e=>{e.preventDefault();const v=$('#areain').value,k=findCounty(v),o=$('#area-out');
-  if(k){const c=COUNTIES[k];showCounty(k,v.trim().toLowerCase());o.style.color='#19e3ff';o.textContent=`Yes! We bring the foam to ${c.name} County.${c.fee?' A $50 travel fee applies.':' No travel fee in our home base.'}`;burst($('#areaf button'))}
-  else{o.style.color='#ff9bc8';o.textContent='We may still be able to come. Call or text 954-658-5766 and we will check.'}
+  if(k){const c=COUNTIES[k];showCounty(k,v.trim().toLowerCase());o.style.color='#1d4fb8';o.textContent=`Yes! We bring the foam to ${c.name} County.${c.fee?' A $50 travel fee applies.':' No travel fee in our home base.'}`;burst($('#areaf button'))}
+  else{o.style.color='#c3176e';o.textContent='We may still be able to come. Call or text 954-658-5766 and we will check.'}
   track('check_service_area',{search_term:v,area:k||'unknown'})});
 
 /* ---------- booking form ---------- */
@@ -776,21 +793,36 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 dt.min=ymd(new Date(today.getFullYear(),today.getMonth(),today.getDate()+2));
 dt.addEventListener('change',()=>{const [y,m,d]=dt.value.split('-').map(Number);const w=new Date(y,m-1,d).getDay();$('#dthint').textContent=dt.value?(w===0||w===6?'Weekends book up fast. Send your request soon.':'Weekday parties often have more open times.'):''});
 $('#tm').innerHTML=['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM'].map(t=>`<option${t==='2:00 PM'?' selected':''}>${t}</option>`).join('');
-$('#ad').addEventListener('input',e=>{county=findCounty(e.target.value);$('#adhint').textContent=county?`${COUNTIES[county].name} County · ${COUNTIES[county].fee?'$50 travel fee':'no travel fee'}`:'';update()});
+$('#ad').addEventListener('input',e=>{county=findCounty(e.target.value);$('#adhint').textContent=county?`${COUNTIES[county].name} County · ${COUNTIES[county].fee?'$50 travel fee':'no travel fee'}`:e.target.value.trim().length>=5?'We will confirm travel for this address.':'';update()});
 let started=false;$('#req').addEventListener('focusin',()=>{if(!started){started=true;track('form_start',{form_id:'party_request'})}});
-$('#req').addEventListener('submit',e=>{
-  e.preventDefault();const f=e.target,err=$('#formerr');
-  const bad=['nm','ph','em','dt','ad'].filter(id=>!$('#'+id).value.trim()||!$('#'+id).checkValidity());
-  if(bad.length){err.textContent='Please fill in your name, mobile, email, date and address.';$('#'+bad[0]).focus();return}
+const CHECKS=[
+ ['nm',v=>v,'Please enter your name.'],
+ ['ph',v=>/^1?\d{10}$/.test(v.replace(/\D/g,'')),'Please enter a 10-digit mobile number.'],
+ ['em',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)&&$('#em').checkValidity(),'Please enter a valid email address.'],
+ ['dt',v=>v&&v>=dt.min,'Please pick a party date at least 2 days away. Need it sooner? Call or text 954-658-5766.'],
+ ['gs',v=>$('#gs').checkValidity(),'Please enter how many guests are coming.'],
+ ['ad',v=>v,'Please enter the event address or ZIP code.']
+];
+$('#req').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,err=$('#formerr'),btn=f.querySelector('button');
+  if(btn.disabled)return;
+  const bad=CHECKS.find(([id,ok])=>!ok($('#'+id).value.trim()));
+  if(bad){err.textContent=bad[2];$('#'+bad[0]).focus();return}
   err.textContent='';const t=totals();
-  const data=Object.fromEntries(new FormData(f));data.cart=t.lines.map(l=>`${l.q}x ${l.name}`).join(', ');data.estimate=t.total;
+  const data=Object.fromEntries(new FormData(f));data.cart=t.lines.map(l=>`${l.q}x ${l.name}`).join(', ');data.estimate=+t.total.toFixed(2);
   /* Sent to /api/lead, which forwards to HubSpot and texts the team. */
   data.smsConsent=!!f.querySelector('[name=smsConsent]').checked;data.page=location.href;
   try{const m=document.cookie.match(/hubspotutk=([^;]+)/);if(m)data.hutk=m[1]}catch(e){}
-  fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-    .then(r=>{if(!r.ok)throw r}).catch(()=>{const n=document.createElement('p');n.className='hint';n.textContent='If you do not hear from us within a day, please call or text 954-658-5766.';f.appendChild(n)});
-  track('generate_lead',{currency:'USD',value:t.total,event_type:data.event_type,guests:data.guests});
-  f.innerHTML=`<div class="done"><img src="img/mascot.webp" alt=""><h3>Request received, ${esc(data.name.split(' ')[0])}!</h3><p>Foam Papi will text or call you about ${esc(data.date)} soon. Questions now? Call 954-658-5766.</p></div>`;
+  btn.disabled=true;const label=btn.textContent;btn.textContent='Sending...';
+  let sent=false;
+  try{sent=(await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).ok}catch(e){}
+  btn.disabled=false;btn.textContent=label;
+  if(!sent){err.textContent='Sorry, your request did not go through. Please try again, or call or text 954-658-5766.';return}
+  const done=document.createElement('div');done.className='req';done.tabIndex=-1;
+  done.innerHTML=`<div class="done"><img src="img/mascot.webp" alt=""><h3>Request received, ${esc(data.name.trim().split(/\s+/)[0])}!</h3><p>Foam Papi will text or call you about ${esc(new Date(data.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))} soon. Questions now? Call 954-658-5766.</p></div>`;
+  f.style.display='none';f.after(done);done.focus({preventScroll:true});done.scrollIntoView({block:'center'});
+  cart={pkg:null,adds:{}};save();update();
+  track('generate_lead',{currency:'USD',value:data.estimate,event_type:data.event_type,guests:data.guests});
   foamParty();
 });
 
@@ -809,9 +841,9 @@ const gal=$('#gal');
 gal.innerHTML=PHOTOS.map(([src,cap,w],i)=>`<figure class="${w?'wide':''}" aria-label="${i+1} of ${PHOTOS.length}">${w?'':`<img class="bgb" src="${src}" alt="">`}<img class="fg" src="${src}" alt="${cap} at a Foam Papi foam party in South Florida" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('');
 $('#gdots').innerHTML=PHOTOS.map((p,i)=>`<button data-i="${i}" aria-label="Show photo ${i+1}"></button>`).join('');
 let gi=0,gt;
-function goG(i,user){gi=(i+PHOTOS.length)%PHOTOS.length;gal.scrollTo({left:gi*gal.clientWidth,behavior:'smooth'});if(user){clearInterval(gt);track('gallery_nav',{index:gi+1})}}
+function goG(i,user){gi=(i+PHOTOS.length)%PHOTOS.length;markG();gal.scrollTo({left:gi*gal.clientWidth,behavior:'smooth'});if(user){clearInterval(gt);track('gallery_nav',{index:gi+1})}}
 function markG(){$('#gcount').textContent=`${gi+1} / ${PHOTOS.length}`;$$('#gdots button').forEach((b,j)=>b.setAttribute('aria-current',j===gi))}
-gal.addEventListener('scroll',()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);if(i!==gi){gi=i}markG()},{passive:true});
+let gs;gal.addEventListener('scroll',()=>{clearTimeout(gs);gs=setTimeout(()=>{gi=Math.round(gal.scrollLeft/gal.clientWidth);markG()},120)},{passive:true}); /* wait for the scroll to settle so fast taps are not lost */
 $('#gprev').onclick=()=>goG(gi-1,1);$('#gnext').onclick=()=>goG(gi+1,1);
 $('#gdots').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)goG(+b.dataset.i,1)});
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goG(gi+1,1);if(e.key==='ArrowLeft')goG(gi-1,1)});
@@ -827,7 +859,8 @@ $('#faqs').addEventListener('toggle',e=>{if(e.target.open)track('faq_open',{ques
 
 /* ---------- blast button: big burst from the frog's cannon ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('#blast').onclick=()=>{if(window.fpCannonBlast)window.fpCannonBlast();track('foam_blast')};
+if(reduce)$('#blast').hidden=true;
+$('#blast').onclick=()=>{if(document.documentElement.classList.contains('noanim'))$('#fxtoggle').click();if(window.fpCannonBlast)window.fpCannonBlast();track('foam_blast')};
 
 /* ---------- foam that follows the mouse ---------- */
 {const tc=$('#trail'),tx=tc.getContext('2d');let T=[],run=false,lx=0,ly=0;const dpr=devicePixelRatio||1;

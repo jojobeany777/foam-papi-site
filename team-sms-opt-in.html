@@ -27,7 +27,7 @@ button{font:700 16px Fredoka;background:var(--pink);color:#fff;border:0;border-r
 <h2>Stay ready for the next party lead.</h2>
 <p>This enrollment is intended only for authorized Foam Papi South Florida owners and team members. Customers and website visitors should not use this form.</p>
 <form id="optin" novalidate>
-  <div class="hp" aria-hidden="true"><label for="companyWebsite">Company website</label><input type="text" id="companyWebsite" name="companyWebsite" tabindex="-1" autocomplete="off"></div>
+  <div class="hp" aria-hidden="true"><label for="hp_check">Leave this empty</label><input type="text" id="hp_check" name="hp_check" tabindex="-1" autocomplete="off"></div>
   <label for="team-phone">Business mobile number *</label>
   <input id="team-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(954) 555-0123" required>
   <p style="font-size:14px;margin:6px 0 0">Enter a U.S. mobile number that belongs to an authorized Foam Papi team member.</p>
@@ -43,10 +43,10 @@ button{font:700 16px Fredoka;background:var(--pink);color:#fff;border:0;border-r
 {const f=document.getElementById('optin'),s=document.getElementById('status');
 f.addEventListener('submit',e=>{e.preventDefault();
  const phone=f.phone.value.trim(),ok=f.smsConsent.checked;
- if(phone.replace(/\D/g,'').length<10){s.textContent='Please enter a 10-digit U.S. mobile number.';return}
+ if(!/^1?\d{10}$/.test(phone.replace(/\D/g,''))){s.textContent='Please enter a 10-digit U.S. mobile number.';return}
  if(!ok){s.textContent='Please check the consent box to enroll.';return}
  s.textContent='Sending...';
- fetch('/api/team-optin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,smsConsent:true,companyWebsite:f.companyWebsite.value,consentText:f.querySelector('.consent span').textContent,page:location.href})})
-  .then(r=>{if(!r.ok)throw r;s.textContent='You are enrolled. A confirmation text is on its way.';f.reset()})
+ fetch('/api/team-optin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,smsConsent:true,hp_check:f.hp_check.value,consentText:f.querySelector('.consent span').textContent,page:location.href})})
+  .then(async r=>{if(!r.ok)throw r;const d=await r.json();s.textContent=d.texted?'You are enrolled. A confirmation text is on its way.':'You are enrolled. Texts will start once alerts are turned on.';f.reset()})
   .catch(()=>{s.textContent='Something went wrong. Please try again or email info@foampapisouthflorida.com.'})});}
 </script></body></html>
